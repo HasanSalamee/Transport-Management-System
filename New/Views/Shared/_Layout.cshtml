@@ -1,0 +1,568 @@
+﻿@* <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - New</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/New.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="mb-4">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <span class="badge rounded-pill bg-primary"><i class="bi bi-bus-front-fill"></i></span>
+                    <strong>Transit</strong>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Lines" asp-action="Index">Lines</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Buses" asp-action="Index">Buses</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="LinePassengers" asp-action="Index">LinePassengers</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Stops" asp-action="Index">Stops</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - New - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+ *@
+
+@* 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - نظام الحافلات</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Google Fonts Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            padding-top: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+            .navbar-nav .nav-link:hover {
+                transform: translateY(-2px);
+            }
+
+        .footer {
+            margin-top: auto;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+        }
+
+        main {
+            flex: 1;
+        }
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-bus me-2"></i>نظام الحافلات
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">
+                            <i class="fas fa-home me-1"></i>الرئيسية
+                        </a>
+                    </li>
+
+                    <!-- رواخ للمستخدمين المسجلين -->
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="fas fa-bus me-1"></i>الحافلات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="fas fa-route me-1"></i>الخطوط
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="fas fa-users me-1"></i>الركاب
+                            </a>
+                        </li>
+                    }
+                </ul>
+
+                <!-- جانب تسجيل الدخول/الخروج -->
+                <ul class="navbar-nav">
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-1"></i>
+                                @User.Identity.Name
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="fas fa-user me-2"></i>الملف الشخصي
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post">
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Login">
+                                <i class="fas fa-sign-in-alt me-1"></i>تسجيل الدخول
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Register">
+                                <i class="fas fa-user-plus me-1"></i>إنشاء حساب
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-shrink-0">
+        @RenderBody()
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer py-4 mt-5">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h5 class="fw-bold mb-2">
+                        <i class="fas fa-bus text-primary me-2"></i>نظام إدارة الحافلات
+                    </h5>
+                    <p class="text-muted mb-0">
+                        نظام متكامل لإدارة عمليات النقل بالحافلات
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        &copy; @DateTime.Now.Year - جميع الحقوق محفوظة
+                    </p>
+                    <p class="text-muted small mb-0">
+                        تم التطوير باستخدام ASP.NET Core MVC
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html> *@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - نظام إدارة الحافلات</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Google Fonts Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            padding-top: 0;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            transition: all 0.3s;
+            color: white !important;
+        }
+
+            .navbar-nav .nav-link:hover {
+                transform: translateY(-2px);
+                background-color: rgba(255, 255, 255, 0.1);
+                border-radius: 5px;
+            }
+
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+
+        footer {
+            margin-top: 50px;
+        }
+
+        .badge-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- شريط التنقل الرئيسي -->
+    <header class="mb-4">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <!-- الشعار -->
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <span class="badge-icon">
+                        <i class="fas fa-bus"></i>
+                    </span>
+                    <strong>نظام إدارة الحافلات</strong>
+                </a>
+
+                <!-- زر القائمة للموبايل -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- روابط التنقل -->
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <!-- الرئيسية -->
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")"
+                               asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home me-1"></i>الرئيسية
+                            </a>
+                        </li>
+
+                        <!-- إدارة الحافلات -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Bus" ? "active" : "")"
+                               href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-bus me-1"></i>إدارة الحافلات
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Buses" asp-action="Index">
+                                        <i class="fas fa-list me-2"></i>عرض كل الحافلات
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Buses" asp-action="Create">
+                                        <i class="fas fa-plus me-2"></i>إضافة حافلة جديدة
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Buses" asp-action="Manage">
+                                        <i class="fas fa-cog me-2"></i>تعديل وحذف الحافلات
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Buses" asp-action="Track">
+                                        <i class="fas fa-map-marker-alt me-2"></i>تتبع حالة الحافلات
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- إدارة الخطوط -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Line" ? "active" : "")"
+                               href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-route me-1"></i>إدارة الخطوط
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Lines" asp-action="Index">
+                                        <i class="fas fa-list me-2"></i>عرض كل الخطوط
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Lines" asp-action="Create">
+                                        <i class="fas fa-plus me-2"></i>إضافة خط جديد
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Lines" asp-action="ManageRoutes">
+                                        <i class="fas fa-directions me-2"></i>تحديد خطوط السير
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Stops" asp-action="Index">
+                                        <i class="fas fa-map-pin me-2"></i>إدارة المحطات
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- إدارة الركاب -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @(ViewContext.RouteData.Values["Controller"]?.ToString() == "LinePassenger" ? "active" : "")"
+                               href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-users me-1"></i>إدارة الركاب
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="LinePassengers" asp-action="Index">
+                                        <i class="fas fa-list me-2"></i>عرض كل الركاب
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="LinePassengers" asp-action="Create">
+                                        <i class="fas fa-user-plus me-2"></i>تسجيل راكب جديد
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="LinePassengers" asp-action="Bookings">
+                                        <i class="fas fa-ticket-alt me-2"></i>تتبع الحجوزات
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="LinePassengers" asp-action="Reports">
+                                        <i class="fas fa-chart-bar me-2"></i>تقارير الركاب
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- المحطات -->
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Stops" ? "active" : "")"
+                               asp-controller="Stops" asp-action="Index">
+                                <i class="fas fa-map-marker-alt me-1"></i>المحطات
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- قسم تسجيل الدخول/الخروج -->
+                    <ul class="navbar-nav">
+                        @if (User.Identity!.IsAuthenticated)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button"
+                                   data-bs-toggle="dropdown">
+                                    <i class="fas fa-user-circle me-1"></i>
+                                    @User.Identity.Name
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Account" asp-action="Profile">
+                                            <i class="fas fa-user me-2"></i>الملف الشخصي
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post">
+                                            <button type="submit" class="dropdown-item text-danger">
+                                                <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt me-1"></i>تسجيل الدخول
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Register">
+                                    <i class="fas fa-user-plus me-1"></i>إنشاء حساب
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="border-top footer text-muted py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-bus text-primary me-2"></i>نظام إدارة الحافلات
+                    </h5>
+                    <p class="text-muted mb-0">
+                        نظام متكامل لإدارة عمليات النقل بالحافلات
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        &copy; @DateTime.Now.Year - جميع الحقوق محفوظة
+                    </p>
+                    <p class="text-muted small mb-0">
+                        تم التطوير باستخدام ASP.NET Core MVC
+                    </p>
+                </div>
+            </div>
+
+            <!-- روابط سريعة في الفوتر -->
+            <div class="row mt-4 pt-3 border-top">
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold">إدارة الحافلات</h6>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Buses" asp-action="Index" class="text-decoration-none">عرض الحافلات</a></li>
+                        <li><a asp-controller="Buses" asp-action="Create" class="text-decoration-none">إضافة حافلة</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold">إدارة الخطوط</h6>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Lines" asp-action="Index" class="text-decoration-none">عرض الخطوط</a></li>
+                        <li><a asp-controller="Stops" asp-action="Index" class="text-decoration-none">المحطات</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold">إدارة الركاب</h6>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="LinePassengers" asp-action="Index" class="text-decoration-none">الركاب</a></li>
+                        <li><a asp-controller="LinePassengers" asp-action="Bookings" class="text-decoration-none">الحجوزات</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

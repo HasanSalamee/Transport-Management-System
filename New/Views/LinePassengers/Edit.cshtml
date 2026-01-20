@@ -1,0 +1,467 @@
+﻿@model DataAccsess.LinePassenger
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<div class="card form-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">@ViewData["Title"]</h5>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Cancel</a>
+    </div>
+    <div class="card-body">
+        <form asp-action="Edit" method="post" novalidate>
+            <input type="hidden" asp-for="LinePassengersId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="LinePassengersId" />
+            <div class="form-group">
+                <label asp-for="EmpId" class="control-label"></label>
+                <input asp-for="EmpId" class="form-control" />
+                <span asp-validation-for="EmpId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LineId" class="control-label"></label>
+                <select asp-for="LineId" class="form-control" asp-items="ViewBag.LineId"></select>
+                <span asp-validation-for="LineId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RegesterDate" class="control-label"></label>
+                <input asp-for="RegesterDate" class="form-control" />
+                <span asp-validation-for="RegesterDate" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsActive" /> @Html.DisplayNameFor(model => model.IsActive)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+ 
+ @*
+
+@model DataAccsess.LinePassenger
+
+@{
+    ViewData["Title"] = "تعديل بيانات الراكب";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-warning">
+                <i class="fas fa-edit me-2"></i>تعديل بيانات الراكب
+            </h1>
+            <p class="text-muted">تعديل معلومات تسجيل الراكب في النظام</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <!-- رسائل التلقائية -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-4">
+            <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mb-4">
+            <i class="fas fa-exclamation-circle me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- بطاقة النموذج -->
+    <div class="card shadow border-0">
+        <div class="card-header bg-warning text-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-edit me-2"></i>معلومات الراكب
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="Edit" method="post" id="editForm">
+                <input type="hidden" asp-for="LinePassengersId" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row">
+                    <!-- رقم الموظف -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="EmpId" class="form-label fw-bold">
+                                <i class="fas fa-id-card me-2 text-primary"></i>رقم الموظف
+                            </label>
+                            <select asp-for="EmpId" class="form-control form-select-lg"
+                                    asp-items="@(ViewData["AppUser"] as SelectList)">
+                                <option value="">— اختر الموظف —</option>
+                            </select>
+                            <div class="invalid-feedback">يرجى اختيار الموظف</div>
+                            <span asp-validation-for="EmpId" class="text-danger small"></span>
+                            <small class="form-text text-muted">الموظف المسجل في النظام</small>
+                        </div>
+                    </div>
+
+                    <!-- الخط -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="LineId" class="form-label fw-bold">
+                                <i class="fas fa-route me-2 text-success"></i>اختر الخط
+                            </label>
+                            <select asp-for="LineId" class="form-select form-select-lg"
+                                    asp-items="@(ViewData["LineId"] as SelectList)">
+                                <option value="">— اختر خط النقل —</option>
+                            </select>
+                            <div class="invalid-feedback">يرجى اختيار خط النقل</div>
+                            <span asp-validation-for="LineId" class="text-danger small"></span>
+                            <small class="form-text text-muted">الخط المخصص للراكب</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- تاريخ التسجيل -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="RegesterDate" class="form-label fw-bold">
+                                <i class="fas fa-calendar-alt me-2 text-info"></i>تاريخ التسجيل
+                            </label>
+                            <input asp-for="RegesterDate" type="datetime-local"
+                                   class="form-control form-control-lg" />
+                            <div class="invalid-feedback">يرجى إدخال تاريخ التسجيل</div>
+                            <span asp-validation-for="RegesterDate" class="text-danger small"></span>
+                            <small class="form-text text-muted">تاريخ وتسجيل تسجيل الراكب</small>
+                        </div>
+                    </div>
+
+                    <!-- الحالة -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-user-check me-2 text-warning"></i>حالة الراكب
+                            </label>
+                            <div class="form-check form-switch mt-3">
+                                <input asp-for="IsActive" class="form-check-input" type="checkbox"
+                                       id="isActiveSwitch" style="width: 3em; height: 1.5em;">
+                                <label class="form-check-label fw-bold ms-3" for="isActiveSwitch">
+                                    <span id="statusText" class="@(Model.IsActive ? "text-success" : "text-danger")">
+                                        @(Model.IsActive ? "نشط" : "غير نشط")
+                                    </span>
+                                </label>
+                            </div>
+                            <span asp-validation-for="IsActive" class="text-danger small"></span>
+                            <small class="form-text text-muted">تفعيل أو تعطيل حساب الراكب</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار الحفظ والإلغاء -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center border-top pt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times me-2"></i>إلغاء
+                            </a>
+                            <div class="btn-group" role="group">
+                                <button type="submit" class="btn btn-warning btn-lg me-2" id="submitBtn">
+                                    <i class="fas fa-save me-2"></i>حفظ التعديلات
+                                </button>
+                                <button type="reset" class="btn btn-outline-warning btn-lg">
+                                    <i class="fas fa-redo me-2"></i>إعادة تعيين
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- تذييل البطاقة -->
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>
+                        <small class="text-muted">
+                            تأكد من صحة المعلومات قبل حفظ التعديلات
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- معلومات إضافية -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-info-circle me-2"></i>نصائح التعديل
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                يمكنك تعديل أي حقل من الحقول
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                تأكد من تحديث حالة الراكب حسب وضعه الحالي
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                التغييرات ستنطبق فور الحفظ
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h6 class="card-title text-success">
+                        <i class="fas fa-history me-2"></i>آخر تحديث
+                    </h6>
+                    <small class="text-muted">
+                        معلومات عن التسجيل:
+                    </small>
+                    <div class="mt-2">
+                        <span class="badge bg-light text-dark me-1 mb-1">#@Model.LinePassengersId.ToString().Substring(0, 8)</span>
+                        <span class="badge bg-light text-dark me-1 mb-1">@Model.RegesterDate.ToString("yyyy/MM/dd")</span>
+                        <span class="badge bg-light text-dark mb-1">@(Model.IsActive ? "نشط" : "غير نشط")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h6 class="card-title text-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>ملاحظات
+                    </h6>
+                    <small class="text-muted">
+                        الحقول المميزة بعلامة <span class="text-danger">*</span> إلزامية
+                    </small>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="fas fa-star text-warning me-1"></i>
+                            يمكن تفعيل أو تعطيل الراكب في أي وقت
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .form-control-lg, .form-select-lg {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+            .form-control-lg:focus, .form-select-lg:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+            }
+
+        .form-label {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .btn-lg {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            border: none;
+            color: white;
+        }
+
+            .btn-warning:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(237, 137, 54, 0.4);
+            }
+
+        .form-switch .form-check-input {
+            width: 3em;
+            height: 1.5em;
+        }
+
+            .form-switch .form-check-input:checked {
+                background-color: #28a745;
+                border-color: #28a745;
+            }
+
+        .was-validated .form-control:invalid,
+        .was-validated .form-select:invalid {
+            border-color: #dc3545;
+        }
+
+        .was-validated .form-control:valid,
+        .was-validated .form-select:valid {
+            border-color: #28a745;
+        }
+
+        .invalid-feedback {
+            display: none;
+            font-size: 0.875rem;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .was-validated .form-select:invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        .border-top {
+            border-top: 2px solid #f8f9fa !important;
+        }
+
+        .form-select-lg {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px 12px;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Bootstrap validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('#editForm')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })()
+
+            // Toggle switch text
+            $('#isActiveSwitch').change(function() {
+                if ($(this).is(':checked')) {
+                    $('#statusText').text('نشط').removeClass('text-danger').addClass('text-success');
+                } else {
+                    $('#statusText').text('غير نشط').removeClass('text-success').addClass('text-danger');
+                }
+            });
+
+            // تحويل التاريخ إلى تنسيق datetime-local
+            function formatDateTimeForInput(dateTime) {
+                const date = new Date(dateTime);
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+
+                return `${year}-${month}-${day}T${hours}:${minutes}`;
+            }
+
+            // تعيين تنسيق التاريخ للحقل
+            const regesterDateInput = document.getElementById('RegesterDate');
+            if (regesterDateInput && regesterDateInput.value) {
+                const dateValue = new Date(regesterDateInput.value);
+                if (!isNaN(dateValue)) {
+                    regesterDateInput.value = formatDateTimeForInput(dateValue);
+                }
+            }
+
+            // Add placeholder color
+            $('input, select').focus(function() {
+                $(this).parent().addClass('input-focused');
+            }).blur(function() {
+                $(this).parent().removeClass('input-focused');
+            });
+
+            // رسالة تأكيد قبل الحفظ
+            $('#submitBtn').click(function(e) {
+                if (!$('#EmpId').val()) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'تحذير',
+                        text: 'الرجاء اختيار الموظف!',
+                        confirmButtonText: 'حسناً'
+                    });
+                    return false;
+                }
+
+                if (!$('#LineId').val()) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'تحذير',
+                        text: 'الرجاء اختيار الخط!',
+                        confirmButtonText: 'حسناً'
+                    });
+                    return false;
+                }
+
+                return true;
+            });
+        });
+    </script>
+}
+*@

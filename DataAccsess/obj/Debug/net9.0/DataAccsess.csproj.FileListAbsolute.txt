@@ -1,0 +1,14 @@
+C:\Users\Hasan\source\repos\New\DataAccsess\bin\Debug\net9.0\DataAccsess.deps.json
+C:\Users\Hasan\source\repos\New\DataAccsess\bin\Debug\net9.0\DataAccsess.runtimeconfig.json
+C:\Users\Hasan\source\repos\New\DataAccsess\bin\Debug\net9.0\DataAccsess.dll
+C:\Users\Hasan\source\repos\New\DataAccsess\bin\Debug\net9.0\DataAccsess.pdb
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\DataAccsess.csproj.AssemblyReference.cache
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\DataAccsess.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\DataAccsess.AssemblyInfoInputs.cache
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\DataAccsess.AssemblyInfo.cs
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\DataAccsess.csproj.CoreCompileInputs.cache
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\DataAccsess.dll
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\refint\DataAccsess.dll
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\DataAccsess.pdb
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\DataAccsess.genruntimeconfig.cache
+C:\Users\Hasan\source\repos\New\DataAccsess\obj\Debug\net9.0\ref\DataAccsess.dll

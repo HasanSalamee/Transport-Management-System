@@ -1,0 +1,354 @@
+﻿@model DataAccsess.Bus
+
+@{
+    ViewData["Title"] = "إضافة حافلة جديدة";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-primary">
+                <i class="fas fa-bus me-2"></i>إضافة حافلة جديدة
+            </h1>
+            <p class="text-muted">إضافة حافلة جديدة إلى نظام إدارة الحافلات</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <!-- بطاقة النموذج -->
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-plus-circle me-2"></i>معلومات الحافلة الجديدة
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="Create" class="needs-validation" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row">
+                    <!-- الموديل -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="Model" class="form-label fw-bold">
+                                <i class="fas fa-car me-2 text-primary"></i>موديل الحافلة
+                            </label>
+                            <input asp-for="Model" class="form-control form-control-lg"
+                                   placeholder="أدخل موديل الحافلة" required />
+                            <div class="invalid-feedback">يرجى إدخال موديل الحافلة</div>
+                            <span asp-validation-for="Model" class="text-danger small"></span>
+                            <small class="form-text text-muted">مثال: Mercedes-Benz Tourismo</small>
+                        </div>
+                    </div>
+
+                    <!-- السعة -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="Capacity" class="form-label fw-bold">
+                                <i class="fas fa-users me-2 text-success"></i>سعة الركاب
+                            </label>
+                            <input asp-for="Capacity" type="number" class="form-control form-control-lg"
+                                   placeholder="أدخل عدد المقاعد" required min="1" />
+                            <div class="invalid-feedback">يرجى إدخال سعة صحيحة (أكبر من 0)</div>
+                            <span asp-validation-for="Capacity" class="text-danger small"></span>
+                            <small class="form-text text-muted">عدد المقاعد المتاحة في الحافلة</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- السنة -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="Year" class="form-label fw-bold">
+                                <i class="fas fa-calendar-alt me-2 text-info"></i>سنة الصنع
+                            </label>
+                            <input asp-for="Year" type="number" class="form-control form-control-lg"
+                                   placeholder="أدخل سنة الصنع" required
+                                   min="2000" max="@DateTime.Now.Year" />
+                            <div class="invalid-feedback">يرجى إدخال سنة صنع صحيحة</div>
+                            <span asp-validation-for="Year" class="text-danger small"></span>
+                            <small class="form-text text-muted">سنة صنع الحافلة (من 2000 إلى @DateTime.Now.Year)</small>
+                        </div>
+                    </div>
+
+                    <!-- السائق -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="DriverId" class="form-label fw-bold">
+                                <i class="fas fa-user-tie me-2 text-warning"></i>رقم السائق
+                            </label>
+                            <input asp-for="DriverId" class="form-control form-control-lg"
+                                   placeholder="أدخل رقم هوية السائق" />
+                            <span asp-validation-for="DriverId" class="text-danger small"></span>
+                            <small class="form-text text-muted">رقم هوية السائق المسؤول عن الحافلة (اختياري)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الحالة -->
+                <div class="row">
+                    <div class="col-md-12 mb-4">
+                        <div class="form-group">
+                            <label asp-for="Status" class="form-label fw-bold">
+                                <i class="fas fa-info-circle me-2 text-danger"></i>حالة الحافلة
+                            </label>
+                            <select asp-for="Status" class="form-select form-select-lg" required>
+                                <option value="" selected disabled>اختر حالة الحافلة</option>
+                                <option value="Active">نشطة</option>
+                                <option value="Inactive">غير نشطة</option>
+                                <option value="Maintenance">تحت الصيانة</option>
+                            </select>
+                            <div class="invalid-feedback">يرجى اختيار حالة الحافلة</div>
+                            <span asp-validation-for="Status" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار الحفظ والإلغاء -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center border-top pt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times me-2"></i>إلغاء
+                            </a>
+                            <div class="btn-group" role="group">
+                                <button type="submit" class="btn btn-primary btn-lg me-2">
+                                    <i class="fas fa-save me-2"></i>حفظ الحافلة
+                                </button>
+                                <button type="reset" class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-redo me-2"></i>إعادة تعيين
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- تذييل البطاقة -->
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>
+                        <small class="text-muted">
+                            تأكد من صحة المعلومات قبل حفظ الحافلة
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- معلومات إضافية -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-info-circle me-2"></i>نصائح
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                تأكد من صحة رقم السائق
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                اختر الحالة المناسبة للحافلة
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                يمكنك تعديل المعلومات لاحقاً
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h6 class="card-title text-success">
+                        <i class="fas fa-bus me-2"></i>أنواع الحافلات
+                    </h6>
+                    <small class="text-muted">
+                        أمثلة على موديلات الحافلات:
+                    </small>
+                    <div class="mt-2">
+                        <span class="badge bg-light text-dark me-1">Mercedes</span>
+                        <span class="badge bg-light text-dark me-1">Volvo</span>
+                        <span class="badge bg-light text-dark">MAN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h6 class="card-title text-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>ملاحظات
+                    </h6>
+                    <small class="text-muted">
+                        الحقول المميزة بعلامة <span class="text-danger">*</span> إلزامية
+                    </small>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="fas fa-star text-warning me-1"></i>
+                            رقم السائق اختياري
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .form-control-lg, .form-select-lg {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+            .form-control-lg:focus, .form-select-lg:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+            }
+
+        .form-label {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .btn-lg {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+
+        .was-validated .form-control:invalid,
+        .was-validated .form-select:invalid {
+            border-color: #dc3545;
+        }
+
+        .was-validated .form-control:valid,
+        .was-validated .form-select:valid {
+            border-color: #28a745;
+        }
+
+        .invalid-feedback {
+            display: none;
+            font-size: 0.875rem;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .was-validated .form-select:invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        .border-top {
+            border-top: 2px solid #f8f9fa !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Bootstrap validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })()
+
+            // Auto-format year input
+            $('#Year').on('input', function() {
+                var year = $(this).val();
+                var currentYear = new Date().getFullYear();
+
+                if (year.length === 4) {
+                    if (year < 2000 || year > currentYear) {
+                        $(this).addClass('is-invalid');
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                }
+            });
+
+            // Auto-format capacity input
+            $('#Capacity').on('input', function() {
+                var capacity = $(this).val();
+
+                if (capacity < 1) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            // Add placeholder color
+            $('input, select').focus(function() {
+                $(this).parent().addClass('input-focused');
+            }).blur(function() {
+                $(this).parent().removeClass('input-focused');
+            });
+        });
+    </script>
+}

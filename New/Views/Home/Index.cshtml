@@ -1,0 +1,703 @@
+﻿@* @{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+ *@
+
+@* @{
+    ViewData["Title"] = "الرئيسية - نظام إدارة الحافلات";
+}
+
+<div class="container py-5">
+    <!-- الهيدر الرئيسي -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary mb-3">
+            <i class="fas fa-bus me-3"></i>نظام إدارة الحافلات
+        </h1>
+        <p class="lead text-muted">
+            نظام متكامل لإدارة الحافلات، السائقين، الخطوط، والركاب
+        </p>
+    </div>
+
+    <!-- حالة تسجيل الدخول -->
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <div class="card border-success shadow">
+                    <div class="card-body text-center py-4">
+                        <h2 class="text-success mb-3">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </h2>
+                        <h3 class="card-title text-success">مرحباً بك!</h3>
+                        <p class="card-text fs-5">
+                            تم تسجيل دخولك بنجاح
+                            <span class="fw-bold text-primary">@User.Identity.Name</span>
+                        </p>
+                        <div class="mt-4">
+                            <a asp-controller="Account" asp-action="Logout"
+                               class="btn btn-outline-danger btn-lg me-2">
+                                <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- بطاقات التسجيل والدخول -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="card border-primary h-100 shadow">
+                    <div class="card-body text-center p-4">
+                        <h3 class="card-title text-primary mb-3">
+                            <i class="fas fa-user-plus fa-2x mb-3"></i><br>
+                            حساب جديد؟
+                        </h3>
+                        <p class="card-text mb-4">
+                            أنشئ حساباً جديداً للوصول إلى النظام<br>
+                            وإدارة الحافلات والخطوط
+                        </p>
+                        <a asp-controller="Account" asp-action="Register"
+                           class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-user-plus me-2"></i>إنشاء حساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card border-success h-100 shadow">
+                    <div class="card-body text-center p-4">
+                        <h3 class="card-title text-success mb-3">
+                            <i class="fas fa-sign-in-alt fa-2x mb-3"></i><br>
+                            لديك حساب؟
+                        </h3>
+                        <p class="card-text mb-4">
+                            سجل دخولك للبدء باستخدام النظام<br>
+                            وإدارة عمليات الحافلات
+                        </p>
+                        <a asp-controller="Account" asp-action="Login"
+                           class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- مميزات النظام -->
+    <div class="mt-5">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-star me-2 text-warning"></i>
+            مميزات النظام
+        </h2>
+
+        <div class="row g-4">
+            <!-- حافلات -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm hover-shadow">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-bus fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">إدارة الحافلات</h5>
+                        <p class="card-text text-muted">
+                            إضافة، تعديل، وحذف الحافلات
+                            <br>تتبع حالة كل حافلة
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خطوط -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm hover-shadow">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-route fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">إدارة الخطوط</h5>
+                        <p class="card-text text-muted">
+                            تحديد خطوط السير
+                            <br>إضافة وإدارة المحطات
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ركاب -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm hover-shadow">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-users fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">إدارة الركاب</h5>
+                        <p class="card-text text-muted">
+                            تسجيل الركاب
+                            <br>تتبع الحجوزات
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تقارير -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm hover-shadow">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-chart-bar fa-3x text-info"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">تقارير وإحصائيات</h5>
+                        <p class="card-text text-muted">
+                            تقارير مفصلة
+                            <br>إحصائيات حية
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- خطوات الاستخدام -->
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <div class="row justify-content-center mt-5 pt-5">
+            <div class="col-md-8">
+                <div class="card border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            خطوات البدء
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ol class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">1.</span> أنشئ حساب جديد
+                            </li>
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">2.</span> سجل دخولك
+                            </li>
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">3.</span> ابدأ بإضافة الحافلات
+                            </li>
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">4.</span> حدد خطوط السير
+                            </li>
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">5.</span> سجل الركاب والحجوزات
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Styles {
+    <style>
+        .hover-shadow {
+            transition: all 0.3s ease;
+        }
+
+            .hover-shadow:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+            }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 50%;
+        }
+
+        .display-4 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-lg {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .list-group-item {
+            border: none;
+            padding: 15px 0;
+            font-size: 1.1rem;
+        }
+    </style>
+} *@
+
+
+@{
+    ViewData["Title"] = "الرئيسية - نظام إدارة الحافلات";
+}
+
+<div class="container py-5">
+    <!-- الهيدر الرئيسي -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary mb-3">
+            <i class="fas fa-bus me-3"></i>نظام إدارة الحافلات
+        </h1>
+        <p class="lead text-muted">
+            نظام متكامل لإدارة الحافلات، السائقين، الخطوط، والركاب
+        </p>
+    </div>
+
+    <!-- حالة تسجيل الدخول -->
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <div class="card border-success shadow">
+                    <div class="card-body text-center py-4">
+                        <h2 class="text-success mb-3">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </h2>
+                        <h3 class="card-title text-success">مرحباً بك!</h3>
+                        <p class="card-text fs-5">
+                            تم تسجيل دخولك بنجاح
+                            <span class="fw-bold text-primary">@User.Identity.Name</span>
+                        </p>
+                        <div class="mt-4">
+                            <a asp-controller="Account" asp-action="Logout"
+                               class="btn btn-outline-danger btn-lg me-2">
+                                <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- بطاقات التسجيل والدخول -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="card border-primary h-100 shadow">
+                    <div class="card-body text-center p-4">
+                        <h3 class="card-title text-primary mb-3">
+                            <i class="fas fa-user-plus fa-2x mb-3"></i><br>
+                            حساب جديد؟
+                        </h3>
+                        <p class="card-text mb-4">
+                            أنشئ حساباً جديداً للوصول إلى النظام<br>
+                            وإدارة الحافلات والخطوط
+                        </p>
+                        <a asp-controller="Account" asp-action="Register"
+                           class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-user-plus me-2"></i>إنشاء حساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card border-success h-100 shadow">
+                    <div class="card-body text-center p-4">
+                        <h3 class="card-title text-success mb-3">
+                            <i class="fas fa-sign-in-alt fa-2x mb-3"></i><br>
+                            لديك حساب؟
+                        </h3>
+                        <p class="card-text mb-4">
+                            سجل دخولك للبدء باستخدام النظام<br>
+                            وإدارة عمليات الحافلات
+                        </p>
+                        <a asp-controller="Account" asp-action="Login"
+                           class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- مميزات النظام -->
+    <div class="mt-5">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-star me-2 text-warning"></i>
+            مميزات النظام
+        </h2>
+
+        <div class="row g-4">
+            <!-- حافلات -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm hover-shadow feature-card"
+                     data-feature="bus"
+                     data-title="إدارة الحافلات"
+                     data-description="للوصول إلى إدارة الحافلات، يجب تسجيل الدخول أولاً">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-bus fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">إدارة الحافلات</h5>
+                        <p class="card-text text-muted">
+                            إضافة، تعديل، وحذف الحافلات
+                            <br>تتبع حالة كل حافلة
+                        </p>
+                        <div class="mt-3">
+                            @if (User.Identity!.IsAuthenticated)
+                            {
+                                <a asp-controller="Bus" asp-action="Index" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-arrow-left me-1"></i>الدخول
+                                </a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-outline-primary btn-sm feature-btn">
+                                    <i class="fas fa-lock me-1"></i>يتطلب تسجيل دخول
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خطوط -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm hover-shadow feature-card"
+                     data-feature="line"
+                     data-title="إدارة الخطوط"
+                     data-description="للوصول إلى إدارة الخطوط والمحطات، يجب تسجيل الدخول أولاً">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-route fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">إدارة الخطوط</h5>
+                        <p class="card-text text-muted">
+                            تحديد خطوط السير
+                            <br>إضافة وإدارة المحطات
+                        </p>
+                        <div class="mt-3">
+                            @if (User.Identity!.IsAuthenticated)
+                            {
+                                <a asp-controller="Line" asp-action="Index" class="btn btn-success btn-sm">
+                                    <i class="fas fa-arrow-left me-1"></i>الدخول
+                                </a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-outline-success btn-sm feature-btn">
+                                    <i class="fas fa-lock me-1"></i>يتطلب تسجيل دخول
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ركاب -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm hover-shadow feature-card"
+                     data-feature="passenger"
+                     data-title="إدارة الركاب"
+                     data-description="للوصول إلى إدارة الركاب والحجوزات، يجب تسجيل الدخول أولاً">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-users fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">إدارة الركاب</h5>
+                        <p class="card-text text-muted">
+                            تسجيل الركاب
+                            <br>تتبع الحجوزات
+                        </p>
+                        <div class="mt-3">
+                            @if (User.Identity!.IsAuthenticated)
+                            {
+                                <a asp-controller="LinePassenger" asp-action="Index" class="btn btn-warning btn-sm text-dark">
+                                    <i class="fas fa-arrow-left me-1"></i>الدخول
+                                </a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-outline-warning btn-sm feature-btn">
+                                    <i class="fas fa-lock me-1"></i>يتطلب تسجيل دخول
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تقارير -->
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm hover-shadow feature-card"
+                     data-feature="report"
+                     data-title="التقارير والإحصائيات"
+                     data-description="للوصول إلى التقارير والإحصائيات، يجب تسجيل الدخول أولاً">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-chart-bar fa-3x text-info"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">تقارير وإحصائيات</h5>
+                        <p class="card-text text-muted">
+                            تقارير مفصلة
+                            <br>إحصائيات حية
+                        </p>
+                        <div class="mt-3">
+                            @if (User.Identity!.IsAuthenticated)
+                            {
+                                <a asp-controller="Report" asp-action="Index" class="btn btn-info btn-sm text-white">
+                                    <i class="fas fa-arrow-left me-1"></i>الدخول
+                                </a>
+                            }
+                            else
+                            {
+                                <button class="btn btn-outline-info btn-sm feature-btn">
+                                    <i class="fas fa-lock me-1"></i>يتطلب تسجيل دخول
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- خطوات الاستخدام -->
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <div class="row justify-content-center mt-5 pt-5">
+            <div class="col-md-8">
+                <div class="card border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            خطوات البدء
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ol class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">1.</span> أنشئ حساب جديد
+                            </li>
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">2.</span> سجل دخولك
+                            </li>
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">3.</span> ابدأ بإضافة الحافلات
+                            </li>
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">4.</span> حدد خطوط السير
+                            </li>
+                            <li class="list-group-item">
+                                <span class="fw-bold text-primary">5.</span> سجل الركاب والحجوزات
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Modal للتحذير -->
+<div class="modal fade" id="loginRequiredModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="modalTitle">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <span id="featureTitle">الميزة</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center py-4">
+                <div class="mb-3">
+                    <i class="fas fa-lock fa-4x text-warning"></i>
+                </div>
+                <h4 class="text-warning mb-3">يتطلب تسجيل دخول</h4>
+                <p id="featureDescription" class="mb-4">
+                    للوصول إلى هذه الميزة، يجب أن تكون مسجلاً في النظام
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>إلغاء
+                    </button>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt me-1"></i>تسجيل الدخول
+                    </a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-success">
+                        <i class="fas fa-user-plus me-1"></i>إنشاء حساب
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast للإشعارات الصغيرة -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="loginToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-warning text-dark">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            <strong class="me-auto">تنبيه</strong>
+            <small>الآن</small>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+            يجب تسجيل الدخول أولاً للوصول إلى هذه الميزة
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .hover-shadow {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+            .hover-shadow:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+            }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 50%;
+        }
+
+        .display-4 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-lg {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .list-group-item {
+            border: none;
+            padding: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .feature-btn {
+            transition: all 0.3s;
+        }
+
+            .feature-btn:hover {
+                transform: scale(1.05);
+            }
+
+        .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .toast {
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Initialize Toast
+            var loginToast = new bootstrap.Toast(document.getElementById('loginToast'));
+
+            // Initialize Modal
+            var loginRequiredModal = new bootstrap.Modal(document.getElementById('loginRequiredModal'));
+
+            // Handle clicks on feature cards (when user is NOT logged in)
+            $('.feature-card').click(function(e) {
+                // Only trigger if the click is not on a link inside the card
+                if (!$(e.target).closest('a').length && !$(e.target).closest('button').length) {
+                    @if (!User.Identity!.IsAuthenticated)
+                    {
+                            <text>
+                            // Get feature details
+                            var title = $(this).data('title');
+                            var description = $(this).data('description');
+
+                            // Set modal content
+                            $('#featureTitle').text(title);
+                            $('#featureDescription').text(description);
+
+                            // Show modal
+                            loginRequiredModal.show();
+
+                            // Alternatively, show toast
+                            // loginToast.show();
+                            </text>
+                    }
+                }
+            });
+
+            // Handle clicks on feature buttons (when user is NOT logged in)
+            $('.feature-btn').click(function() {
+                @if (!User.Identity!.IsAuthenticated)
+                {
+                        <text>
+                        // Get feature details from parent card
+                        var card = $(this).closest('.feature-card');
+                        var title = card.data('title');
+                        var description = card.data('description');
+
+                        // Set modal content
+                        $('#featureTitle').text(title);
+                        $('#featureDescription').text(description);
+
+                        // Show modal
+                        loginRequiredModal.show();
+                        </text>
+                }
+            });
+
+            // Add hover effect to feature cards
+            $('.feature-card').hover(
+                function() {
+                    $(this).addClass('hover-active');
+                },
+                function() {
+                    $(this).removeClass('hover-active');
+                }
+            );
+
+            // Add click animation
+            $('.feature-card, .feature-btn').click(function() {
+                $(this).addClass('clicked');
+                setTimeout(() => {
+                    $(this).removeClass('clicked');
+                }, 300);
+            });
+        });
+    </script>
+}

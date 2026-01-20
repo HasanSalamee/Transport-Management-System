@@ -1,0 +1,575 @@
+﻿@* @model DataAccsess.Bus
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Bus</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="BusId" />
+            <div class="form-group">
+                <label asp-for="Capacity" class="control-label"></label>
+                <input asp-for="Capacity" class="form-control" />
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Model" class="control-label"></label>
+                <input asp-for="Model" class="form-control" />
+                <span asp-validation-for="Model" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Year" class="control-label"></label>
+                <input asp-for="Year" class="form-control" />
+                <span asp-validation-for="Year" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <input asp-for="Status" class="form-control" />
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+ *@
+
+@model DataAccsess.Bus
+
+@{
+    ViewData["Title"] = "تعديل الحافلة";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-primary">
+                <i class="fas fa-bus me-2"></i>تعديل الحافلة
+            </h1>
+            <p class="text-muted">تعديل معلومات الحافلة في النظام</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <!-- بطاقة النموذج -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow border-0 mb-4">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="fas fa-edit me-2"></i>تعديل معلومات الحافلة
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Edit" class="needs-validation" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        <input type="hidden" asp-for="BusId" />
+
+                        <div class="row">
+                            <!-- الموديل -->
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label asp-for="Model" class="form-label fw-bold">
+                                        <i class="fas fa-car me-2 text-primary"></i>موديل الحافلة
+                                    </label>
+                                    <input asp-for="Model" class="form-control form-control-lg"
+                                           placeholder="أدخل موديل الحافلة" required />
+                                    <div class="invalid-feedback">يرجى إدخال موديل الحافلة</div>
+                                    <span asp-validation-for="Model" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- السعة -->
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label asp-for="Capacity" class="form-label fw-bold">
+                                        <i class="fas fa-users me-2 text-success"></i>سعة الركاب
+                                    </label>
+                                    <input asp-for="Capacity" type="number" class="form-control form-control-lg"
+                                           placeholder="أدخل عدد المقاعد" required min="1" />
+                                    <div class="invalid-feedback">يرجى إدخال سعة صحيحة (أكبر من 0)</div>
+                                    <span asp-validation-for="Capacity" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <!-- السنة -->
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label asp-for="Year" class="form-label fw-bold">
+                                        <i class="fas fa-calendar-alt me-2 text-info"></i>سنة الصنع
+                                    </label>
+                                    <input asp-for="Year" type="number" class="form-control form-control-lg"
+                                           placeholder="أدخل سنة الصنع" required
+                                           min="2000" max="@DateTime.Now.Year" />
+                                    <div class="invalid-feedback">يرجى إدخال سنة صنع صحيحة</div>
+                                    <span asp-validation-for="Year" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <!-- السائق -->
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label asp-for="DriverId" class="form-label fw-bold">
+                                        <i class="fas fa-user-tie me-2 text-warning"></i>رقم السائق
+                                    </label>
+                                    <input asp-for="DriverId" class="form-control form-control-lg"
+                                           placeholder="أدخل رقم هوية السائق" />
+                                    <span asp-validation-for="DriverId" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الحالة -->
+                        <div class="row">
+                            <div class="col-md-12 mb-4">
+                                <div class="form-group">
+                                    <label asp-for="Status" class="form-label fw-bold">
+                                        <i class="fas fa-info-circle me-2 text-danger"></i>حالة الحافلة
+                                    </label>
+                                    <select asp-for="Status" class="form-select form-select-lg" required>
+                                        <option value="Active" selected="@(Model.Status == "Active")">نشطة</option>
+                                        <option value="Inactive" selected="@(Model.Status == "Inactive")">غير نشطة</option>
+                                        <option value="Maintenance" selected="@(Model.Status == "Maintenance")">تحت الصيانة</option>
+                                    </select>
+                                    <div class="invalid-feedback">يرجى اختيار حالة الحافلة</div>
+                                    <span asp-validation-for="Status" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الحفظ والإلغاء -->
+                        <div class="row mt-4">
+                            <div class="col-md-12">
+                                <div class="d-flex justify-content-between align-items-center border-top pt-4">
+                                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                        <i class="fas fa-times me-2"></i>إلغاء
+                                    </a>
+                                    <div class="btn-group" role="group">
+                                        <button type="submit" class="btn btn-primary btn-lg me-2">
+                                            <i class="fas fa-save me-2"></i>حفظ التعديلات
+                                        </button>
+                                        <button type="reset" class="btn btn-outline-primary btn-lg">
+                                            <i class="fas fa-redo me-2"></i>استعادة القيم
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- تذييل البطاقة -->
+                <div class="card-footer bg-light py-3">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-history text-primary me-2"></i>
+                                <small class="text-muted">
+                                    تم التعديل سابقاً: @DateTime.Now.AddDays(-5).ToString("yyyy/MM/dd")
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <small class="text-muted">
+                                <i class="fas fa-clock me-1"></i>
+                                @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الجانب الأيمن: معلومات إضافية -->
+        <div class="col-md-4">
+            <!-- بطاقة معلومات الحافلة -->
+            <div class="card border-info mb-4">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>معلومات الحافلة
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <div class="bus-edit-icon">
+                            <i class="fas fa-bus fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="mt-3">@Model.Model</h5>
+                        <p class="text-muted">موديل الحافلة</p>
+                    </div>
+
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <i class="fas fa-hashtag text-secondary me-2"></i>
+                            <span class="text-muted">رقم التعريف:</span>
+                            <br>
+                            <small class="fw-bold">@Model.BusId.ToString().Substring(0, 8)...</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-calendar text-secondary me-2"></i>
+                            <span class="text-muted">تاريخ الإنشاء:</span>
+                            <br>
+                            <small class="fw-bold">@DateTime.Now.AddDays(-30).ToString("yyyy/MM/dd")</small>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-edit text-secondary me-2"></i>
+                            <span class="text-muted">آخر تعديل:</span>
+                            <br>
+                            <small class="fw-bold">@DateTime.Now.AddDays(-5).ToString("yyyy/MM/dd")</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- بطاقة نصائح التعديل -->
+            <div class="card border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h6 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>نصائح التعديل
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3">
+                            <div class="d-flex">
+                                <i class="fas fa-check-circle text-success mt-1 me-2"></i>
+                                <small class="text-muted">
+                                    تأكد من تحديث حالة الحافلة بعد الصيانة
+                                </small>
+                            </div>
+                        </li>
+                        <li class="mb-3">
+                            <div class="d-flex">
+                                <i class="fas fa-check-circle text-success mt-1 me-2"></i>
+                                <small class="text-muted">
+                                    تحديث رقم السائق عند تغيير السائق المسؤول
+                                </small>
+                            </div>
+                        </li>
+                        <li class="mb-3">
+                            <div class="d-flex">
+                                <i class="fas fa-check-circle text-success mt-1 me-2"></i>
+                                <small class="text-muted">
+                                    تأكد من صحة السنة قبل الحفظ
+                                </small>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="d-flex">
+                                <i class="fas fa-check-circle text-success mt-1 me-2"></i>
+                                <small class="text-muted">
+                                    يمكنك الضغط على "استعادة القيم" لإلغاء التعديلات
+                                </small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- روابط سريعة -->
+            <div class="mt-3">
+                <div class="d-grid gap-2">
+                    <a asp-action="Details" asp-route-id="@Model.BusId" class="btn btn-outline-info">
+                        <i class="fas fa-eye me-2"></i>عرض التفاصيل
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.BusId" class="btn btn-outline-danger">
+                        <i class="fas fa-trash-alt me-2"></i>حذف الحافلة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نسخة من البيانات الأصلية -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card border-secondary">
+                <div class="card-header bg-secondary text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-history me-2"></i>البيانات الأصلية (للرجوع إليها)
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 col-6 mb-3">
+                            <small class="text-muted d-block">الموديل السابق</small>
+                            <span class="fw-bold">@Model.Model</span>
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <small class="text-muted d-block">السعة السابقة</small>
+                            <span class="fw-bold">@Model.Capacity راكب</span>
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <small class="text-muted d-block">السنة السابقة</small>
+                            <span class="fw-bold">@Model.Year</span>
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <small class="text-muted d-block">الحالة السابقة</small>
+                            <span class="fw-bold">
+                                @{
+                                    var statusText = Model.Status == "Active" ? "نشطة" :
+                                    Model.Status == "Inactive" ? "غير نشطة" :
+                                    Model.Status == "Maintenance" ? "تحت الصيانة" : Model.Status;
+                                }
+                                @statusText
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .bus-edit-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(13, 110, 253, 0.1);
+            border-radius: 50%;
+            border: 2px solid #0d6efd;
+        }
+
+        .form-control-lg, .form-select-lg {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+            .form-control-lg:focus, .form-select-lg:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+            }
+
+        .form-label {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .btn-lg {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+
+        .was-validated .form-control:invalid,
+        .was-validated .form-select:invalid {
+            border-color: #dc3545;
+        }
+
+        .was-validated .form-control:valid,
+        .was-validated .form-select:valid {
+            border-color: #28a745;
+        }
+
+        .invalid-feedback {
+            display: none;
+            font-size: 0.875rem;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .was-validated .form-select:invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        .border-top {
+            border-top: 2px solid #f8f9fa !important;
+        }
+
+        .d-grid .btn {
+            border-radius: 8px;
+        }
+
+        .list-unstyled li {
+            padding: 5px 0;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Bootstrap validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })()
+
+            // حفظ القيم الأصلية للمقارنة
+            var originalValues = {
+                model: $('#Model').val(),
+                capacity: $('#Capacity').val(),
+                year: $('#Year').val(),
+                status: $('#Status').val(),
+                driverId: $('#DriverId').val()
+            };
+
+            // متابعة التغييرات
+            $('input, select').on('change', function() {
+                checkForChanges();
+            });
+
+            function checkForChanges() {
+                var hasChanges = false;
+                var changesList = [];
+
+                if ($('#Model').val() !== originalValues.model) {
+                    hasChanges = true;
+                    changesList.push('موديل الحافلة');
+                }
+                if ($('#Capacity').val() !== originalValues.capacity) {
+                    hasChanges = true;
+                    changesList.push('سعة الركاب');
+                }
+                if ($('#Year').val() !== originalValues.year) {
+                    hasChanges = true;
+                    changesList.push('سنة الصنع');
+                }
+                if ($('#Status').val() !== originalValues.status) {
+                    hasChanges = true;
+                    changesList.push('حالة الحافلة');
+                }
+                if ($('#DriverId').val() !== originalValues.driverId) {
+                    hasChanges = true;
+                    changesList.push('رقم السائق');
+                }
+
+                // تحديث زر الحفظ
+                var saveBtn = $('button[type="submit"]');
+                if (hasChanges) {
+                    saveBtn.html('<i class="fas fa-save me-2"></i>حفظ التعديلات (' + changesList.length + ')');
+                    saveBtn.removeClass('btn-primary').addClass('btn-warning');
+                } else {
+                    saveBtn.html('<i class="fas fa-save me-2"></i>حفظ التعديلات');
+                    saveBtn.removeClass('btn-warning').addClass('btn-primary');
+                }
+
+                return hasChanges;
+            }
+
+            // زر استعادة القيم
+            $('button[type="reset"]').click(function() {
+                if (checkForChanges()) {
+                    var confirmReset = confirm('هل تريد استعادة القيم الأصلية؟ سيتم فقدان جميع التعديلات.');
+                    if (confirmReset) {
+                        $('#Model').val(originalValues.model);
+                        $('#Capacity').val(originalValues.capacity);
+                        $('#Year').val(originalValues.year);
+                        $('#Status').val(originalValues.status);
+                        $('#DriverId').val(originalValues.driverId);
+
+                        // تحديث حالة الحقول
+                        $('form').removeClass('was-validated');
+                        checkForChanges();
+
+                        // رسالة نجاح
+                        showToast('تم استعادة القيم الأصلية بنجاح', 'success');
+                    }
+                } else {
+                    showToast('لم تقم بأي تعديلات بعد', 'info');
+                }
+            });
+
+            // Auto-format year input
+            $('#Year').on('input', function() {
+                var year = $(this).val();
+                var currentYear = new Date().getFullYear();
+
+                if (year.length === 4) {
+                    if (year < 2000 || year > currentYear) {
+                        $(this).addClass('is-invalid');
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                }
+            });
+
+            // Auto-format capacity input
+            $('#Capacity').on('input', function() {
+                var capacity = $(this).val();
+
+                if (capacity < 1) {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            // تأثير عند التركيز على الحقول
+            $('input, select').focus(function() {
+                $(this).parent().addClass('input-focused');
+            }).blur(function() {
+                $(this).parent().removeClass('input-focused');
+            });
+
+            // وظيفة عرض Toast
+            function showToast(message, type) {
+                // يمكنك إضافة مكتبة Toast هنا أو استخدام alert بسيط
+                alert(message);
+            }
+
+            // تحقق أولي
+            checkForChanges();
+        });
+    </script>
+}

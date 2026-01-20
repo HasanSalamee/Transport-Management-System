@@ -1,0 +1,120 @@
+﻿@model New.Models.LoginVM
+
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient-primary text-white text-center py-3">
+                    <h4 class="mb-0">
+                        <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Login" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <!-- اسم المستخدم/البريد الإلكتروني -->
+                        <div class="mb-3">
+                            <label asp-for="Username" class="form-label fw-bold">
+                                <i class="fas fa-envelope me-1"></i>البريد الإلكتروني
+                            </label>
+                            <input asp-for="Username" class="form-control form-control-lg"
+                                   placeholder="أدخل بريدك الإلكتروني">
+                            <span asp-validation-for="Username" class="text-danger small"></span>
+                        </div>
+
+                        <!-- كلمة المرور -->
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-bold">
+                                <i class="fas fa-lock me-1"></i>كلمة المرور
+                            </label>
+                            <input asp-for="Password" type="password"
+                                   class="form-control form-control-lg"
+                                   placeholder="أدخل كلمة المرور">
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <!-- تذكرني -->
+                        <div class="form-check mb-3">
+                            <input asp-for="RememberMe" class="form-check-input" type="checkbox">
+                            <label asp-for="RememberMe" class="form-check-label fw-bold">
+                                تذكرني على هذا الجهاز
+                            </label>
+                        </div>
+
+                        <!-- زر تسجيل الدخول -->
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- رابط إنشاء حساب -->
+                    <div class="text-center mt-4 pt-3 border-top">
+                        <p class="mb-0">
+                            لا تملك حساباً؟
+                            <a asp-action="Register" class="text-decoration-none fw-bold">
+                                <i class="fas fa-user-plus me-1"></i>أنشئ حساب جديد
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: bold;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

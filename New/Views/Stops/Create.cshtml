@@ -1,0 +1,347 @@
+﻿@* @model DataAccsess.Stop
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<div class="card form-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">@ViewData["Title"]</h5>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Cancel</a>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                <label asp-for="Title" class="control-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LineId" class="control-label"></label>
+                <select asp-for="LineId" class ="form-control" asp-items="ViewBag.LineId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+ *@
+
+@model DataAccsess.Stop
+
+@{
+    ViewData["Title"] = "إنشاء محطة توقف جديدة";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-success">
+                <i class="fas fa-map-marker-alt me-2"></i>إنشاء محطة توقف جديدة
+            </h1>
+            <p class="text-muted">إضافة محطة توقف جديدة إلى نظام إدارة الخطوط</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <!-- بطاقة النموذج -->
+    <div class="card shadow border-0">
+        <div class="card-header bg-success text-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-plus-circle me-2"></i>معلومات المحطة الجديدة
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="Create" class="needs-validation" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row">
+                    <!-- عنوان المحطة -->
+                    <div class="col-md-8 mb-3">
+                        <div class="form-group">
+                            <label asp-for="Title" class="form-label fw-bold">
+                                <i class="fas fa-signature me-2 text-success"></i>اسم المحطة
+                            </label>
+                            <input asp-for="Title" class="form-control form-control-lg"
+                                   placeholder="أدخل اسم محطة التوقف" required />
+                            <div class="invalid-feedback">يرجى إدخال اسم المحطة</div>
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                            <small class="form-text text-muted">مثال: محطة الجامعة - بوابة 3</small>
+                        </div>
+                    </div>
+
+                    <!-- الخط المرتبط -->
+                    <div class="col-md-4 mb-3">
+                        <div class="form-group">
+                            <label asp-for="LineId" class="form-label fw-bold">
+                                <i class="fas fa-route me-2 text-primary"></i>اختر الخط
+                            </label>
+                            <select asp-for="LineId" class="form-select form-select-lg"
+                                    asp-items="ViewBag.LineId" required>
+                                <option value="" selected disabled>— اختر الخط —</option>
+                            </select>
+                            <div class="invalid-feedback">يرجى اختيار الخط</div>
+                            <span asp-validation-for="LineId" class="text-danger small"></span>
+                            <small class="form-text text-muted">الخط الذي تمر منه هذه المحطة</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار الحفظ والإلغاء -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center border-top pt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times me-2"></i>إلغاء
+                            </a>
+                            <div class="btn-group" role="group">
+                                <button type="submit" class="btn btn-success btn-lg me-2">
+                                    <i class="fas fa-plus-circle me-2"></i>إنشاء المحطة
+                                </button>
+                                <button type="reset" class="btn btn-outline-success btn-lg">
+                                    <i class="fas fa-redo me-2"></i>إعادة تعيين
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- تذييل البطاقة -->
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>
+                        <small class="text-muted">
+                            تأكد من صحة المعلومات قبل إنشاء المحطة
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- معلومات إضافية -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-info-circle me-2"></i>نصائح الإنشاء
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                اختر اسمًا واضحًا للمحطة
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                تأكد من اختيار الخط الصحيح
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                يمكنك إضافة مواعيد التوقف لاحقاً
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h6 class="card-title text-success">
+                        <i class="fas fa-map-marker me-2"></i>أمثلة على المحطات
+                    </h6>
+                    <small class="text-muted">
+                        أمثلة على أسماء المحطات:
+                    </small>
+                    <div class="mt-2">
+                        <span class="badge bg-light text-dark me-1 mb-1">محطة الجامعة</span>
+                        <span class="badge bg-light text-dark me-1 mb-1">محطة المستشفى</span>
+                        <span class="badge bg-light text-dark mb-1">محطة السوق المركزي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h6 class="card-title text-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>ملاحظات
+                    </h6>
+                    <small class="text-muted">
+                        الحقول المميزة بعلامة <span class="text-danger">*</span> إلزامية
+                    </small>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="fas fa-star text-warning me-1"></i>
+                            يجب ربط المحطة بخط معين
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .form-control-lg, .form-select-lg {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+            .form-control-lg:focus, .form-select-lg:focus {
+                border-color: #48bb78;
+                box-shadow: 0 0 0 0.25rem rgba(72, 187, 120, 0.25);
+            }
+
+        .form-label {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .btn-lg {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            border: none;
+        }
+
+            .btn-success:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+            }
+
+        .was-validated .form-control:invalid,
+        .was-validated .form-select:invalid {
+            border-color: #dc3545;
+        }
+
+        .was-validated .form-control:valid,
+        .was-validated .form-select:valid {
+            border-color: #28a745;
+        }
+
+        .invalid-feedback {
+            display: none;
+            font-size: 0.875rem;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .was-validated .form-select:invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        .border-top {
+            border-top: 2px solid #f8f9fa !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Bootstrap validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })()
+
+            // Add placeholder color
+            $('input, select').focus(function() {
+                $(this).parent().addClass('input-focused');
+            }).blur(function() {
+                $(this).parent().removeClass('input-focused');
+            });
+
+            // رسالة تأكيد قبل الحفظ
+            $('form').submit(function(e) {
+                if (!$('#Title').val()) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'تحذير',
+                        text: 'الرجاء إدخال اسم المحطة!',
+                        confirmButtonText: 'حسناً'
+                    });
+                    return false;
+                }
+
+                if (!$('#LineId').val()) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'تحذير',
+                        text: 'الرجاء اختيار الخط!',
+                        confirmButtonText: 'حسناً'
+                    });
+                    return false;
+                }
+
+                return true;
+            });
+        });
+    </script>
+}

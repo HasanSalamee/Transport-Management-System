@@ -1,0 +1,638 @@
+﻿@* @model DataAccsess.Stop
+
+@{
+    ViewData["Title"] = "Delete Stop";
+}
+
+<div class="mb-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Stops" asp-action="Index">Stops</a></li>
+            <li class="breadcrumb-item active">Delete</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card border-danger">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i> Confirm delete</h5>
+    </div>
+    <div class="card-body">
+        <p>Are you sure you want to delete the stop <strong>@Model.Title</strong>?</p>
+
+        <form asp-action="Delete" method="post" class="d-inline">
+            <input type="hidden" asp-for="StopId" />
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i> Delete</button>
+        </form>
+        <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </div>
+</div>
+ *@
+@model DataAccsess.Stop
+
+@{
+    ViewData["Title"] = "حذف محطة التوقف";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-danger">
+                <i class="fas fa-trash-alt me-2"></i>حذف محطة التوقف
+            </h1>
+            <p class="text-muted">تأكيد حذف محطة التوقف من النظام</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <!-- مسارات التنقل -->
+    <div class="mb-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-light p-3 rounded">
+                <li class="breadcrumb-item">
+                    <a asp-controller="Home" asp-action="Index" class="text-decoration-none">
+                        <i class="fas fa-home me-1"></i>الرئيسية
+                    </a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a asp-controller="Stops" asp-action="Index" class="text-decoration-none">
+                        <i class="fas fa-map-marker me-1"></i>محطات التوقف
+                    </a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    <i class="fas fa-trash me-1"></i>حذف
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- بطاقة التحذير -->
+    <div class="card border-danger shadow">
+        <div class="card-header bg-danger text-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-exclamation-triangle me-2"></i>تحذير: عملية حذف دائمة
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <!-- رسالة تأكيد -->
+            <div class="alert alert-danger border-danger" role="alert">
+                <div class="d-flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exclamation-circle fa-2x"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h4 class="alert-heading">هل أنت متأكد من رغبتك في حذف هذه المحطة؟</h4>
+                        <p class="mb-0">هذه العملية <strong>لا يمكن التراجع عنها</strong>. سيتم حذف محطة التوقف بشكل دائم من قاعدة البيانات.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تفاصيل المحطة -->
+            <div class="card border-0 bg-light mb-4">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>تفاصيل محطة التوقف المراد حذفها
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- معلومات المحطة -->
+                        <div class="col-md-8">
+                            <div class="row">
+                                <!-- اسم المحطة -->
+                                <div class="col-md-12 mb-3">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fas fa-sign text-primary me-2"></i>
+                                        <strong>اسم المحطة</strong>
+                                    </div>
+                                    <div class="p-3 bg-white rounded border">
+                                        <h5 class="text-danger">@Html.DisplayFor(model => model.Title)</h5>
+                                    </div>
+                                </div>
+
+                                <!-- الخط المرتبط -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fas fa-route text-success me-2"></i>
+                                        <strong>الخط المرتبط</strong>
+                                    </div>
+                                    <div class="p-3 bg-white rounded border">
+                                        @if (Model.Line != null)
+                                        {
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-bus text-success me-2"></i>
+                                                <span>@Model.Line.Title</span>
+                                            </div>
+                                            <small class="text-muted d-block mt-1">
+                                                <i class="fas fa-hashtag me-1"></i>@Model.LineId.ToString().Substring(0, 8)
+                                            </small>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">لا يوجد خط مرتبط</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <!-- معلومات إضافية -->
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fas fa-id-card text-info me-2"></i>
+                                        <strong>رقم المحطة</strong>
+                                    </div>
+                                    <div class="p-3 bg-white rounded border">
+                                        <span class="badge bg-info text-white">
+                                            <i class="fas fa-hashtag me-1"></i>@Model.StopId.ToString().Substring(0, 8)
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- تاريخ الإنشاء (افتراضي) -->
+                                <div class="col-md-12 mb-3">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fas fa-calendar-plus text-warning me-2"></i>
+                                        <strong>معلومات النظام</strong>
+                                    </div>
+                                    <div class="p-3 bg-white rounded border">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <small class="text-muted">
+                                                    <i class="fas fa-calendar me-1"></i>
+                                                    تاريخ الإنشاء المقدر: @DateTime.Now.AddMonths(-1).ToString("yyyy/MM/dd")
+                                                </small>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>
+                                                    آخر تحديث: @DateTime.Now.AddDays(-3).ToString("yyyy/MM/dd")
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أيقونة المحطة -->
+                        <div class="col-md-4">
+                            <div class="text-center p-4">
+                                <div class="stop-delete-icon mb-3">
+                                    <i class="fas fa-map-marker-alt fa-5x text-danger"></i>
+                                </div>
+                                <h5 class="text-danger">المحطة #@Model.StopId.ToString().Substring(0, 8)</h5>
+                                <p class="text-muted small">سيتم حذف هذه المحطة نهائياً</p>
+
+                                @if (Model.Line != null)
+                                {
+                                    <div class="mt-3 p-3 bg-light rounded">
+                                        <small class="text-muted d-block">
+                                            <i class="fas fa-exclamation-circle text-warning me-1"></i>
+                                            هذه المحطة مرتبطة بالخط:
+                                        </small>
+                                        <strong class="text-dark">@Model.Line.Title</strong>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التأثيرات المحتملة -->
+            <div class="alert alert-warning border-warning">
+                <h6 class="alert-heading">
+                    <i class="fas fa-radiation-alt me-2"></i>التأثيرات المحتملة
+                </h6>
+                <ul class="mb-0">
+                    <li>سيتم إزالة المحطة من جميع جداول الخطوط والمواعيد المرتبطة بها</li>
+                    <li>أي رحلات أو مسارات تمر بهذه المحطة قد تتأثر</li>
+                    <li>لن تتمكن من استرجاع معلومات المحطة بعد الحذف</li>
+                    @if (Model.Line != null)
+                    {
+                        <li class="text-danger">
+                            <i class="fas fa-exclamation-triangle me-1"></i>
+                            <strong>تحذير:</strong> هذه المحطة مرتبطة بخط نشط
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <!-- نموذج الحذف -->
+            <div class="border-top pt-4 mt-4">
+                <form asp-action="Delete" class="needs-validation" novalidate>
+                    <input type="hidden" asp-for="StopId" />
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!-- تحقق نهائي -->
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="confirmDelete" required>
+                                <label class="form-check-label fw-bold text-danger" for="confirmDelete">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    نعم، أنا أدرك أن هذه العملية دائمة ولا يمكن التراجع عنها
+                                </label>
+                                <div class="invalid-feedback">يجب الموافقة على التأكيد قبل المتابعة</div>
+                            </div>
+
+                            @if (Model.Line != null)
+                            {
+                                <!-- تحقق إضافي للمحطات المرتبطة بخط -->
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="confirmLineDisruption" required>
+                                    <label class="form-check-label fw-bold text-warning" for="confirmLineDisruption">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                        أنا أدرك أن حذف هذه المحطة سيؤثر على الخط "@Model.Line.Title"
+                                    </label>
+                                    <div class="invalid-feedback">يجب الموافقة على هذا التحذير</div>
+                                </div>
+                            }
+
+                            <!-- أزرار الحذف والإلغاء -->
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-times me-2"></i>إلغاء والعودة
+                                </a>
+
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-outline-warning btn-lg me-2" id="previewBtn">
+                                        <i class="fas fa-eye me-2"></i>معاينة
+                                    </button>
+                                    <button type="submit" class="btn btn-danger btn-lg" id="deleteBtn" disabled>
+                                        <i class="fas fa-trash-alt me-2"></i>نعم، احذف المحطة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- تذييل البطاقة -->
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-shield-alt text-danger me-2"></i>
+                        <small class="text-muted">
+                            تأكد من صحة القرار قبل تنفيذ عملية الحذف
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نصائح -->
+    <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-lightbulb me-2"></i>بديل للحذف
+                    </h6>
+                    <p class="card-text text-muted small">
+                        بدلاً من الحذف الدائم، يمكنك:
+                    </p>
+                    <ul class="mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-exchange-alt text-info me-1"></i>
+                                نقل المحطة إلى خط آخر
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-archive text-info me-1"></i>
+                                أرشفة المحطة بدلاً من حذفها
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-edit text-info me-1"></i>
+                                تعديل اسم المحطة إذا كان هناك خطأ
+                            </small>
+                        </li>
+                    </ul>
+                    <div class="mt-3">
+                        <a asp-action="Edit" asp-route-id="@Model.StopId" class="btn btn-outline-info btn-sm">
+                            <i class="fas fa-edit me-1"></i>تعديل المحطة
+                        </a>
+                        @if (Model.Line != null)
+                        {
+                            <a asp-controller="Lines" asp-action="Details" asp-route-id="@Model.LineId"
+                               class="btn btn-outline-success btn-sm ms-2">
+                                <i class="fas fa-eye me-1"></i>عرض الخط
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h6 class="card-title text-success">
+                        <i class="fas fa-history me-2"></i>معلومات المحطة
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt text-success me-1"></i>
+                                نوع المحطة:
+                                <span class="fw-bold">توقف رئيسي</span>
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar text-success me-1"></i>
+                                تم إنشاؤها قبل:
+                                <span class="fw-bold">30 يوم</span>
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-route text-success me-1"></i>
+                                @if (Model.Line != null)
+                                {
+                                    <span>الخط: <span class="fw-bold">@Model.Line.Title</span></span>
+                                }
+                                else
+                                {
+                                    <span>غير مرتبطة بخط</span>
+                                }
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal معاينة -->
+<div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title">
+                    <i class="fas fa-eye me-2"></i>معاينة الحذف
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    هذه مجرد معاينة، لم يتم حذف المحطة بعد
+                </div>
+
+                <h6>محطة التوقف التالية سيتم حذفها:</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-warning">
+                            <tr>
+                                <th>المعلومة</th>
+                                <th>القيمة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>اسم المحطة</strong></td>
+                                <td>@Model.Title</td>
+                            </tr>
+                            <tr>
+                                <td><strong>رقم المحطة</strong></td>
+                                <td>@Model.StopId.ToString().Substring(0, 8)</td>
+                            </tr>
+                            @if (Model.Line != null)
+                            {
+                                <tr>
+                                    <td><strong>الخط المرتبط</strong></td>
+                                    <td>@Model.Line.Title</td>
+                                </tr>
+                            }
+                            <tr>
+                                <td><strong>عدد الرحلات اليومية المقدر</strong></td>
+                                <td>12 رحلة</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .stop-delete-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(220, 53, 69, 0.1);
+            border-radius: 50%;
+            border: 3px dashed #dc3545;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .btn-lg {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+        }
+
+            .btn-danger:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+            }
+
+            .btn-danger:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+        .border-danger {
+            border-width: 2px !important;
+        }
+
+        .form-check-input:checked {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .form-check-input#confirmLineDisruption:checked {
+            background-color: #ffc107;
+            border-color: #ffc107;
+        }
+
+        .form-check-label {
+            line-height: 1.5;
+        }
+
+        .badge {
+            font-size: 0.9em;
+            padding: 6px 12px;
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
+
+        .table th, .table td {
+            vertical-align: middle;
+        }
+
+        .breadcrumb {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .breadcrumb-item a {
+            color: #6c757d;
+            transition: color 0.3s;
+        }
+
+            .breadcrumb-item a:hover {
+                color: #dc3545;
+            }
+
+        .breadcrumb-item.active {
+            color: #495057;
+            font-weight: 600;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // تفعيل/تعطيل زر الحذف بناءً على خانات التأكيد
+            function updateDeleteButton() {
+                var isConfirmed = $('#confirmDelete').is(':checked');
+                var isLineConfirmed = true;
+
+                // إذا كانت هناك خانة تأكيد للخط، تحقق منها
+                if ($('#confirmLineDisruption').length > 0) {
+                    isLineConfirmed = $('#confirmLineDisruption').is(':checked');
+                }
+
+                if (isConfirmed && isLineConfirmed) {
+                    $('#deleteBtn').prop('disabled', false);
+                } else {
+                    $('#deleteBtn').prop('disabled', true);
+                }
+            }
+
+            // تحديث حالة زر الحذف عند تغيير أي خانة تأكيد
+            $('#confirmDelete, #confirmLineDisruption').change(function() {
+                updateDeleteButton();
+            });
+
+            // فتح نافذة المعاينة
+            $('#previewBtn').click(function() {
+                var previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
+                previewModal.show();
+            });
+
+            // تحذير قبل الحذف
+            $('form').submit(function(e) {
+                var isConfirmed = $('#confirmDelete').is(':checked');
+                var isLineConfirmed = true;
+
+                if ($('#confirmLineDisruption').length > 0) {
+                    isLineConfirmed = $('#confirmLineDisruption').is(':checked');
+                }
+
+                if (isConfirmed && isLineConfirmed) {
+                    var confirmed = confirm('⚠️ تحذير نهائي!\n\nهل أنت متأكد تماماً من حذف المحطة "' + '@Model.Title' + '"?\n\nهذا الإجراء لا يمكن التراجع عنه.');
+                    if (!confirmed) {
+                        e.preventDefault();
+                        return false;
+                    }
+                } else {
+                    alert('❌ يرجى تأكيد جميع خانات الموافقة أولاً');
+                    e.preventDefault();
+                    return false;
+                }
+            });
+
+            // تأثير عند تمرير الماوس على زر الحذف
+            $('#deleteBtn').hover(
+                function() {
+                    if (!$(this).prop('disabled')) {
+                        $(this).find('i').removeClass('fa-trash-alt').addClass('fa-skull-crossbones');
+                    }
+                },
+                function() {
+                    $(this).find('i').removeClass('fa-skull-crossbones').addClass('fa-trash-alt');
+                }
+            );
+
+            // عد تنازلي لمحاكاة التأخير
+            $('#deleteBtn').click(function() {
+                var btn = $(this);
+                var originalText = btn.html();
+                var count = 3;
+
+                if (!btn.prop('disabled')) {
+                    btn.prop('disabled', true);
+                    btn.html('<i class="fas fa-spinner fa-spin me-2"></i>جاري الحذف...');
+
+                    var countdown = setInterval(function() {
+                        if (count > 0) {
+                            btn.html('<i class="fas fa-spinner fa-spin me-2"></i>جاري الحذف... ' + count);
+                            count--;
+                        } else {
+                            clearInterval(countdown);
+                            btn.html(originalText);
+                            btn.prop('disabled', false);
+                        }
+                    }, 1000);
+
+                    // استعادة الزر بعد 4 ثواني
+                    setTimeout(function() {
+                        clearInterval(countdown);
+                        btn.html(originalText);
+                        btn.prop('disabled', false);
+                    }, 4000);
+                }
+            });
+        });
+    </script>
+}

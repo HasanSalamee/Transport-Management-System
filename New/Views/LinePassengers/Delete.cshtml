@@ -1,0 +1,410 @@
+﻿@model DataAccsess.LinePassenger
+
+@{
+    ViewData["Title"] = "Delete Registration";
+}
+
+<div class="mb-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="LinePassengers" asp-action="Index">Passengers</a></li>
+            <li class="breadcrumb-item active">Delete</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card border-danger">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i> Confirm delete</h5>
+    </div>
+    <div class="card-body">
+        <p>Are you sure you want to delete this registration for <strong>@Model.EmpId</strong>?</p>
+
+        <form asp-action="Delete" method="post" class="d-inline">
+            <input type="hidden" asp-for="LinePassengersId" />
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i> Delete</button>
+        </form>
+        <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+    </div>
+</div>
+ @*
+
+@model DataAccsess.LinePassenger
+
+@{
+    ViewData["Title"] = "حذف تسجيل راكب";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-danger">
+                <i class="fas fa-trash-alt me-2"></i>حذف تسجيل راكب
+            </h1>
+            <p class="text-muted">حذف تسجيل الراكب من نظام إدارة الركاب</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <!-- بطاقة التأكيد -->
+    <div class="card shadow border-danger">
+        <div class="card-header bg-danger text-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-exclamation-triangle me-2"></i>تأكيد الحذف
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="alert alert-danger border-danger">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-exclamation-circle fa-2x me-3"></i>
+                    <div>
+                        <h5 class="alert-heading mb-2">تحذير: عملية حذف نهائية!</h5>
+                        <p class="mb-1">أنت على وشك حذف تسجيل الراكب التالي:</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- معلومات التسجيل -->
+            <div class="card border-0 bg-light mb-4">
+                <div class="card-body">
+                    <h6 class="card-title text-dark mb-3">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>معلومات التسجيل
+                    </h6>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-id-card text-primary me-3"></i>
+                                <div>
+                                    <small class="text-muted d-block">رقم الموظف</small>
+                                    <strong class="text-dark">@Model.EmpId</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-route text-success me-3"></i>
+                                <div>
+                                    <small class="text-muted d-block">الخط</small>
+                                    <strong class="text-dark">@Model.Line?.Title</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-calendar-alt text-info me-3"></i>
+                                <div>
+                                    <small class="text-muted d-block">تاريخ التسجيل</small>
+                                    <strong class="text-dark">@Model.RegesterDate.ToString("yyyy/MM/dd HH:mm")</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-user-check text-warning me-3"></i>
+                                <div>
+                                    <small class="text-muted d-block">الحالة</small>
+                                    <strong class="text-dark">
+                                        @if (Model.IsActive)
+                                        {
+                                            <span class="badge bg-success">نشط</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">غير نشط</span>
+                                        }
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- رسالة تأكيد -->
+            <div class="alert alert-warning border-warning mb-4">
+                <div class="d-flex">
+                    <i class="fas fa-lightbulb text-warning me-3"></i>
+                    <div>
+                        <h6 class="alert-heading mb-2">ملاحظة هامة</h6>
+                        <p class="mb-0">هذه العملية لا يمكن التراجع عنها. سيتم حذف تسجيل الراكب بشكل نهائي من قاعدة البيانات.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نموذج الحذف -->
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="LinePassengersId" />
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center border-top pt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times me-2"></i>إلغاء
+                            </a>
+                            <div class="btn-group" role="group">
+                                <button type="submit" class="btn btn-danger btn-lg me-2">
+                                    <i class="fas fa-trash-alt me-2"></i>نعم، احذف التسجيل
+                                </button>
+                                <a href="@Url.Action("Edit", new { id = Model.LinePassengersId })" class="btn btn-outline-warning btn-lg">
+                                    <i class="fas fa-edit me-2"></i>تعديل بدلاً من الحذف
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- تذييل البطاقة -->
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-shield-alt text-danger me-2"></i>
+                        <small class="text-muted">
+                            تأكد من صحة المعلومات قبل الحذف
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- معلومات إضافية -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-danger">
+                <div class="card-body">
+                    <h6 class="card-title text-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>آثار الحذف
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-times-circle text-danger me-1"></i>
+                                لا يمكن استعادة البيانات المحذوفة
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-times-circle text-danger me-1"></i>
+                                سيتم إلغاء جميع الحقوق المرتبطة
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-times-circle text-danger me-1"></i>
+                                التأثير على التقارير والإحصائيات
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-info-circle me-2"></i>بدائل الحذف
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                يمكنك تعطيل الراكب بدلاً من الحذف
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                نقل الراكب إلى خط آخر
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                تعديل المعلومات بدلاً من الحذف
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h6 class="card-title text-warning">
+                        <i class="fas fa-question-circle me-2"></i>الأسئلة الشائعة
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-arrow-circle-right text-warning me-1"></i>
+                                هل يمكنني التراجع عن الحذف؟
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-arrow-circle-right text-warning me-1"></i>
+                                ماذا عن البيانات المرتبطة؟
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-arrow-circle-right text-warning me-1"></i>
+                                كيف أعرف ما تم حذفه؟
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .btn-lg {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f56565 0%, #c53030 100%);
+            border: none;
+        }
+
+            .btn-danger:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(245, 101, 101, 0.4);
+            }
+
+        .btn-outline-danger {
+            border-color: #f56565;
+            color: #f56565;
+        }
+
+            .btn-outline-danger:hover {
+                background-color: #f56565;
+                color: white;
+            }
+
+        .border-danger {
+            border-color: #f56565 !important;
+        }
+
+        .alert-danger {
+            background-color: rgba(245, 101, 101, 0.1);
+            border-left: 4px solid #f56565;
+        }
+
+        .alert-warning {
+            background-color: rgba(237, 137, 54, 0.1);
+            border-left: 4px solid #ed8936;
+        }
+
+        .border-top {
+            border-top: 2px solid #f8f9fa !important;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+
+        .text-muted {
+            color: #6c757d !important;
+        }
+
+        .shadow {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // تأكيد الحذف مع رسالة إضافية
+            $('form').submit(function(e) {
+                e.preventDefault();
+
+                Swal.fire({
+                    title: 'هل أنت متأكد؟',
+                    text: "لن تتمكن من التراجع عن هذا الحذف!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'نعم، احذفه!',
+                    cancelButtonText: 'إلغاء',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // إذا تم التأكيد، تقديم النموذج
+                        this.submit();
+                    }
+                });
+            });
+
+            // إضافة تأثير عند التحويم على زر الحذف
+            $('.btn-danger').hover(
+                function() {
+                    $(this).css('transform', 'translateY(-2px)');
+                },
+                function() {
+                    $(this).css('transform', 'translateY(0)');
+                }
+            );
+        });
+    </script>
+
+    @if (ViewData["ErrorMessage"] != null)
+    {
+        <script>
+            $(document).ready(function() {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'خطأ',
+                    text: '@ViewData["ErrorMessage"]',
+                    confirmButtonText: 'حسناً'
+                });
+            });
+        </script>
+    }
+}
+*@

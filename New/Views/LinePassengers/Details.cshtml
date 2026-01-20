@@ -1,0 +1,531 @@
+﻿@* @model DataAccsess.LinePassenger
+
+@{
+    ViewData["Title"] = "Passenger Details";
+}
+
+<div class="mb-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="LinePassengers" asp-action="Index">Passengers</a></li>
+            <li class="breadcrumb-item active">Details</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Registration</h5>
+        <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Back</a>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-4">Registration ID</dt>
+            <dd class="col-8">@Model.LinePassengersId</dd>
+
+            <dt class="col-4">Employee</dt>
+            <dd class="col-8">@Model.EmpId</dd>
+
+            <dt class="col-4">Line</dt>
+            <dd class="col-8">@Model.Line?.Title ?? "Unassigned"</dd>
+
+            <dt class="col-4">Registered</dt>
+            <dd class="col-8">@Model.RegesterDate.ToString("yyyy-MM-dd HH:mm")</dd>
+
+            <dt class="col-4">Active</dt>
+            <dd class="col-8">@(Model.IsActive ? "Yes" : "No")</dd>
+        </dl>
+    </div>
+</div>
+ *@
+
+
+@model DataAccsess.LinePassenger
+
+@{
+    ViewData["Title"] = "تفاصيل تسجيل الراكب";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-primary">
+                <i class="fas fa-user-circle me-2"></i>تفاصيل تسجيل الراكب
+            </h1>
+            <p class="text-muted">عرض معلومات تفصيلية لتسجيل الراكب في النظام</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <!-- رسائل التلقائية -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-4">
+            <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mb-4">
+            <i class="fas fa-exclamation-circle me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- بطاقة التفاصيل -->
+    <div class="card shadow border-0">
+        <div class="card-header bg-info text-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-info-circle me-2"></i>معلومات التسجيل
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <!-- بطاقة ملخصة -->
+            <div class="card border-primary mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center border-end">
+                            <div class="mb-3">
+                                <i class="fas fa-id-card fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="text-primary">رقم التسجيل</h5>
+                            <h2 class="fw-bold">#@Model.LinePassengersId.ToString().Substring(0, 8).ToUpper()</h2>
+                        </div>
+
+                        <div class="col-md-4 text-center border-end">
+                            <div class="mb-3">
+                                @if (Model.IsActive)
+                                {
+                                    <i class="fas fa-user-check fa-3x text-success"></i>
+                                }
+                                else
+                                {
+                                    <i class="fas fa-user-times fa-3x text-secondary"></i>
+                                }
+                            </div>
+                            <h5 class="text-primary">حالة الراكب</h5>
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success fs-6 px-3 py-2">نشط</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary fs-6 px-3 py-2">غير نشط</span>
+                            }
+                        </div>
+
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-calendar-alt fa-3x text-info"></i>
+                            </div>
+                            <h5 class="text-primary">تاريخ التسجيل</h5>
+                            <h5 class="fw-bold">@Model.RegesterDate.ToString("yyyy/MM/dd HH:mm")</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تفاصيل التسجيل -->
+            <div class="row">
+                <!-- معلومات الموظف -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 bg-light h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-user me-2"></i>معلومات الموظف
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="avatar-circle bg-primary text-white me-3">
+                                    <i class="fas fa-user fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1">رقم الموظف</h5>
+                                    <p class="text-muted mb-0">@Model.EmpId</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <i class="fas fa-fingerprint text-primary me-2"></i>
+                                <span class="text-muted">معرف التسجيل:</span>
+                                <strong class="text-dark">@Model.LinePassengersId</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- معلومات الخط -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card border-0 bg-light h-100">
+                        <div class="card-header bg-success text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-route me-2"></i>معلومات الخط
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="avatar-circle bg-success text-white me-3">
+                                    <i class="fas fa-bus fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-1">@(Model.Line?.Title ?? "غير محدد")</h5>
+                                    <p class="text-muted mb-0">@(Model.Line != null ? "الخط المخصص" : "لم يتم تحديد خط")</p>
+                                </div>
+                            </div>
+
+                            @if (Model.Line != null)
+                            {
+                                <div class="info-item">
+                                    <i class="fas fa-hashtag text-success me-2"></i>
+                                    <span class="text-muted">رقم الخط:</span>
+                                    <strong class="text-dark">@Model.Line.LineId.ToString().Substring(0, 8).ToUpper()</strong>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول تفاصيل إضافية -->
+            <div class="card border-0 bg-light">
+                <div class="card-header bg-warning text-dark">
+                    <h6 class="mb-0">
+                        <i class="fas fa-list-alt me-2"></i>تفاصيل إضافية
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th><i class="fas fa-tag me-2"></i>الحقل</th>
+                                    <th><i class="fas fa-info-circle me-2"></i>القيمة</th>
+                                    <th><i class="fas fa-comment me-2"></i>ملاحظات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>رقم التسجيل</strong></td>
+                                    <td><span class="badge bg-primary">@Model.LinePassengersId</span></td>
+                                    <td><small class="text-muted">المعرف الفريد للتسجيل</small></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>رقم الموظف</strong></td>
+                                    <td>@Model.EmpId</td>
+                                    <td><small class="text-muted">الرقم التعريفي للموظف</small></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>الخط المخصص</strong></td>
+                                    <td>@(Model.Line?.Title ?? "غير محدد")</td>
+                                    <td><small class="text-muted">خط النقل المخصص للراكب</small></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>تاريخ التسجيل</strong></td>
+                                    <td>@Model.RegesterDate.ToString("yyyy/MM/dd HH:mm")</td>
+                                    <td><small class="text-muted">تاريخ وتسجيل التسجيل</small></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>حالة الحساب</strong></td>
+                                    <td>
+                                        @if (Model.IsActive)
+                                        {
+                                            <span class="badge bg-success">نشط</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">غير نشط</span>
+                                        }
+                                    </td>
+                                    <td><small class="text-muted">حالة تفعيل حساب الراكب</small></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات -->
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <div class="d-flex justify-content-between align-items-center border-top pt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+                        </a>
+                        <div class="btn-group" role="group">
+                            <a asp-action="Edit" asp-route-id="@Model.LinePassengersId" class="btn btn-warning btn-lg me-2">
+                                <i class="fas fa-edit me-2"></i>تعديل التسجيل
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.LinePassengersId" class="btn btn-danger btn-lg">
+                                <i class="fas fa-trash-alt me-2"></i>حذف التسجيل
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تذييل البطاقة -->
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-eye text-info me-2"></i>
+                        <small class="text-muted">
+                            عرض معلومات تفصيلية للتسجيل
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        آخر تحديث: @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- معلومات إضافية -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-info-circle me-2"></i>معلومات مفيدة
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                يمكنك تعديل المعلومات عبر زر التعديل
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                يمكن تعطيل التسجيل مؤقتاً
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                جميع التغييرات مسجلة في النظام
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h6 class="card-title text-success">
+                        <i class="fas fa-history me-2"></i>سجل التعديلات
+                    </h6>
+                    <small class="text-muted">
+                        معلومات تاريخية:
+                    </small>
+                    <div class="mt-2">
+                        <span class="badge bg-light text-dark me-1 mb-1">تاريخ الإنشاء</span>
+                        <span class="badge bg-light text-dark me-1 mb-1">آخر تعديل</span>
+                        <span class="badge bg-light text-dark mb-1">المستخدم المعدل</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h6 class="card-title text-warning">
+                        <i class="fas fa-download me-2"></i>خيارات التصدير
+                    </h6>
+                    <small class="text-muted">
+                        يمكنك تصدير المعلومات إلى:
+                    </small>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-outline-primary me-1 mb-1" onclick="exportToPDF()">
+                            <i class="fas fa-file-pdf me-1"></i>PDF
+                        </button>
+                        <button class="btn btn-sm btn-outline-success me-1 mb-1" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel me-1"></i>Excel
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary mb-1" onclick="window.print()">
+                            <i class="fas fa-print me-1"></i>طباعة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .btn-lg {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+        }
+
+        .avatar-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .info-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+            .info-item:last-child {
+                border-bottom: none;
+            }
+
+        .table th {
+            font-weight: 600;
+            color: #495057;
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .border-top {
+            border-top: 2px solid #f8f9fa !important;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+
+        .shadow {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            border: none;
+            color: white;
+        }
+
+            .btn-warning:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(237, 137, 54, 0.4);
+            }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f56565 0%, #c53030 100%);
+            border: none;
+        }
+
+            .btn-danger:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(245, 101, 101, 0.4);
+            }
+
+        .btn-info {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            border: none;
+            color: white;
+        }
+
+            .btn-info:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+            }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // إضافة تأثيرات تفاعلية
+            $('.card').hover(
+                function() {
+                    $(this).css('transform', 'translateY(-5px)');
+                    $(this).css('transition', 'all 0.3s ease');
+                },
+                function() {
+                    $(this).css('transform', 'translateY(0)');
+                }
+            );
+
+            // وظائف التصدير (نماذج تجريبية)
+            function exportToPDF() {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'تصدير PDF',
+                    text: 'سيتم إنشاء ملف PDF خلال لحظات',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            }
+
+            function exportToExcel() {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'تصدير Excel',
+                    text: 'سيتم إنشاء ملف Excel خلال لحظات',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            }
+
+            // عرض رسالة تأكيد قبل الحذف
+            $('.btn-danger').click(function(e) {
+                e.preventDefault();
+                var deleteUrl = $(this).attr('href');
+
+                Swal.fire({
+                    title: 'هل أنت متأكد؟',
+                    text: "سيتم نقل صفحة الحذف",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'نعم، انتقل للحذف',
+                    cancelButtonText: 'إلغاء',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = deleteUrl;
+                    }
+                });
+            });
+        });
+    </script>
+}

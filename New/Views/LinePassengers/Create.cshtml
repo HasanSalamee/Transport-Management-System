@@ -1,0 +1,453 @@
+﻿@* @model DataAccsess.LinePassenger
+
+@{
+    ViewData["Title"] = "Register Passenger";
+}
+
+<div class="mb-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="LinePassengers" asp-action="Index">Passengers</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Create</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card form-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">@ViewData["Title"]</h5>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Cancel</a>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="EmpId" class="form-label"></label>
+                    <input asp-for="EmpId" class="form-control" />
+                    <span asp-validation-for="EmpId" class="field-validation-error"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="LineId" class="form-label"></label>
+                    <select asp-for="LineId" asp-items="@(ViewData["LineId"] as SelectList)" class="form-select">
+                        <option value="">— Select line —</option>
+                    </select>
+                    <span asp-validation-for="LineId" class="field-validation-error"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="RegesterDate" class="form-label"></label>
+                    <input asp-for="RegesterDate" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="RegesterDate" class="field-validation-error"></span>
+                </div>
+
+                <div class="col-md-6 d-flex align-items-center">
+                    <div class="form-check">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label ms-2"></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Register</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}
+
+ *@
+@model DataAccsess.LinePassenger
+
+@{
+    ViewData["Title"] = "تسجيل راكب جديد";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-primary">
+                <i class="fas fa-user-plus me-2"></i>تسجيل راكب جديد
+            </h1>
+            <p class="text-muted">إضافة راكب جديد إلى نظام إدارة الركاب</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <!-- بطاقة النموذج -->
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-plus-circle me-2"></i>معلومات الراكب الجديد
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="Create" class="needs-validation" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row">
+                    <!-- رقم الموظف (قائمة منسدلة) -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="EmpId" class="form-label fw-bold">
+                                <i class="fas fa-id-card me-2 text-primary"></i>اختر الموظف
+                            </label>
+                            <select asp-for="EmpId" class="form-select form-select-lg"
+                                    asp-items="@(ViewData["AppUser"] as SelectList)" required>
+                                <option value="" selected disabled>— اختر الموظف —</option>
+                            </select>
+                            <div class="invalid-feedback">يرجى اختيار الموظف</div>
+                            <span asp-validation-for="EmpId" class="text-danger small"></span>
+                            <small class="form-text text-muted">الموظف المسجل في النظام</small>
+                        </div>
+                    </div>
+
+                    <!-- الخط -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="LineId" class="form-label fw-bold">
+                                <i class="fas fa-route me-2 text-success"></i>اختر الخط
+                            </label>
+                            <select asp-for="LineId" asp-items="@(ViewData["LineId"] as SelectList)"
+                                    class="form-select form-select-lg" required>
+                                <option value="" selected disabled>— اختر خط النقل —</option>
+                            </select>
+                            <div class="invalid-feedback">يرجى اختيار خط النقل</div>
+                            <span asp-validation-for="LineId" class="text-danger small"></span>
+                            <small class="form-text text-muted">الخط المخصص للراكب</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- تاريخ التسجيل -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label asp-for="RegesterDate" class="form-label fw-bold">
+                                <i class="fas fa-calendar-alt me-2 text-info"></i>تاريخ التسجيل
+                            </label>
+                            <input asp-for="RegesterDate" type="datetime-local"
+                                   class="form-control form-control-lg" required />
+                            <div class="invalid-feedback">يرجى إدخال تاريخ التسجيل</div>
+                            <span asp-validation-for="RegesterDate" class="text-danger small"></span>
+                            <small class="form-text text-muted">تاريخ وتسجيل تسجيل الراكب</small>
+                        </div>
+                    </div>
+
+                    <!-- الحالة -->
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-user-check me-2 text-warning"></i>حالة الراكب
+                            </label>
+                            <div class="form-check form-switch mt-3">
+                                <input asp-for="IsActive" class="form-check-input" type="checkbox"
+                                       id="isActiveSwitch" style="width: 3em; height: 1.5em;">
+                                <label class="form-check-label fw-bold ms-3" for="isActiveSwitch">
+                                    <span id="statusText" class="text-success">نشط</span>
+                                </label>
+                            </div>
+                            <span asp-validation-for="IsActive" class="text-danger small"></span>
+                            <small class="form-text text-muted">تفعيل أو تعطيل حساب الراكب</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار الحفظ والإلغاء -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center border-top pt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times me-2"></i>إلغاء
+                            </a>
+                            <div class="btn-group" role="group">
+                                <button type="submit" class="btn btn-primary btn-lg me-2">
+                                    <i class="fas fa-user-plus me-2"></i>تسجيل الراكب
+                                </button>
+                                <button type="reset" class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-redo me-2"></i>إعادة تعيين
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- تذييل البطاقة -->
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>
+                        <small class="text-muted">
+                            تأكد من صحة المعلومات قبل تسجيل الراكب
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- معلومات إضافية -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-info-circle me-2"></i>نصائح التسجيل
+                    </h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                اختر الموظف المناسب من القائمة
+                            </small>
+                        </li>
+                        <li class="mb-2">
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                اختر الخط المناسب للراكب
+                            </small>
+                        </li>
+                        <li>
+                            <small class="text-muted">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                يمكنك تعديل المعلومات لاحقاً
+                            </small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h6 class="card-title text-success">
+                        <i class="fas fa-users me-2"></i>معلومات الركاب
+                    </h6>
+                    <small class="text-muted">
+                        كل راكب يجب أن يكون مرتبطاً:
+                    </small>
+                    <div class="mt-2">
+                        <span class="badge bg-light text-dark me-1">موظف</span>
+                        <span class="badge bg-light text-dark me-1">خط نقل</span>
+                        <span class="badge bg-light text-dark">تاريخ تسجيل</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h6 class="card-title text-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>ملاحظات
+                    </h6>
+                    <small class="text-muted">
+                        الحقول المميزة بعلامة <span class="text-danger">*</span> إلزامية
+                    </small>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="fas fa-star text-warning me-1"></i>
+                            يمكن تفعيل أو تعطيل الراكب لاحقاً
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .form-control-lg, .form-select-lg {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+            .form-control-lg:focus, .form-select-lg:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+            }
+
+        .form-label {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .btn-lg {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+
+        .form-switch .form-check-input {
+            width: 3em;
+            height: 1.5em;
+        }
+
+            .form-switch .form-check-input:checked {
+                background-color: #28a745;
+                border-color: #28a745;
+            }
+
+        .was-validated .form-control:invalid,
+        .was-validated .form-select:invalid {
+            border-color: #dc3545;
+        }
+
+        .was-validated .form-control:valid,
+        .was-validated .form-select:valid {
+            border-color: #28a745;
+        }
+
+        .invalid-feedback {
+            display: none;
+            font-size: 0.875rem;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .was-validated .form-select:invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        .border-top {
+            border-top: 2px solid #f8f9fa !important;
+        }
+
+        /* تحسين مظهر القوائم المنسدلة */
+        .form-select-lg {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px 12px;
+        }
+
+        /* تحسين البحث في القائمة المنسدلة */
+        select.form-select-lg option {
+            padding: 10px;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Bootstrap validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })()
+
+            // Toggle switch text
+            $('#isActiveSwitch').change(function() {
+                if ($(this).is(':checked')) {
+                    $('#statusText').text('نشط').removeClass('text-danger').addClass('text-success');
+                } else {
+                    $('#statusText').text('غير نشط').removeClass('text-success').addClass('text-danger');
+                }
+            });
+
+            // Initialize switch text
+            if ($('#isActiveSwitch').is(':checked')) {
+                $('#statusText').text('نشط').removeClass('text-danger').addClass('text-success');
+            } else {
+                $('#statusText').text('غير نشط').removeClass('text-success').addClass('text-danger');
+            }
+
+            // Set default date/time to now
+            var now = new Date();
+            var year = now.getFullYear();
+            var month = String(now.getMonth() + 1).padStart(2, '0');
+            var day = String(now.getDate()).padStart(2, '0');
+            var hours = String(now.getHours()).padStart(2, '0');
+            var minutes = String(now.getMinutes()).padStart(2, '0');
+
+            var currentDateTime = year + '-' + month + '-' + day + 'T' + hours + ':' + minutes;
+
+            if (!$('#RegesterDate').val()) {
+                $('#RegesterDate').val(currentDateTime);
+            }
+
+            // Add placeholder color
+            $('input, select').focus(function() {
+                $(this).parent().addClass('input-focused');
+            }).blur(function() {
+                $(this).parent().removeClass('input-focused');
+            });
+
+            // إضافة وظيفة البحث في القائمة المنسدلة للموظفين
+            $('#EmpId').select2({
+                placeholder: "ابحث عن موظف...",
+                allowClear: true,
+                language: {
+                    noResults: function() {
+                        return "لم يتم العثور على نتائج";
+                    },
+                    searching: function() {
+                        return "جاري البحث...";
+                    }
+                }
+            });
+        });
+    </script>
+}

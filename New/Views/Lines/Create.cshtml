@@ -1,0 +1,402 @@
+﻿@* @model DataAccsess.Line
+
+@{
+    ViewData["Title"] = "Create Line";
+}
+
+<div class="mb-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Lines" asp-action="Index">Lines</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Create</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card form-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">@ViewData["Title"]</h5>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Cancel</a>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <label asp-for="Title"></label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="field-validation-error"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <!هون الشغل التمام > </!هون>
+                        <label asp-for="BusId">Bus</label>
+                        <select asp-for="BusId" class="form-control" asp-items="ViewBag.BusId">
+                            <option value="">-- Select Bus --</option>
+                        </select>
+                        <span asp-validation-for="BusId" class="field-validation-error"></span>
+                    </div>
+                </div>
+               
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="SupervisesId">Supervisor (GUID)</label>
+                        <input asp-for="SupervisesId" class="form-control" />
+                        <span asp-validation-for="SupervisesId" class="field-validation-error"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+ *@
+
+@model DataAccsess.Line
+
+@{
+    ViewData["Title"] = "إنشاء خط جديد";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-primary">
+                <i class="fas fa-route me-2"></i>إنشاء خط جديد
+            </h1>
+            <p class="text-muted">إضافة خط نقل جديد إلى نظام إدارة الخطوط</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-right me-2"></i>العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <!-- بطاقة النموذج -->
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-plus-circle me-2"></i>معلومات الخط الجديد
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="Create" class="needs-validation" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row">
+                    <!-- عنوان الخط -->
+                    <div class="col-md-8 mb-3">
+                        <div class="form-group">
+                            <label asp-for="Title" class="form-label fw-bold">
+                                <i class="fas fa-signature me-2 text-primary"></i>عنوان الخط
+                            </label>
+                            <input asp-for="Title" class="form-control form-control-lg"
+                                   placeholder="أدخل عنوان الخط" required />
+                            <div class="invalid-feedback">يرجى إدخال عنوان الخط</div>
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                            <small class="form-text text-muted">مثال: الخط 1 - وسط المدينة</small>
+                        </div>
+                    </div>
+
+                    <!-- الحافلة -->
+                    <div class="col-md-4 mb-3">
+                        <div class="form-group">
+                            <label asp-for="BusId" class="form-label fw-bold">
+                                <i class="fas fa-bus me-2 text-success"></i>اختر الحافلة
+                            </label>
+                            <select asp-for="BusId" class="form-select form-select-lg"
+                                    asp-items="ViewBag.BusId" required>
+                                <option value="" selected disabled>— اختر الحافلة —</option>
+                            </select>
+                            <div class="invalid-feedback">يرجى اختيار الحافلة</div>
+                            <span asp-validation-for="BusId" class="text-danger small"></span>
+                            <small class="form-text text-muted">الحافلة المخصصة لهذا الخط</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المشرف -->
+                <div class="row">
+                    <div class="col-md-12 mb-4">
+                        <div class="form-group">
+                            <label asp-for="SupervisesId" class="form-label fw-bold">
+                                <i class="fas fa-user-tie me-2 text-warning"></i>رقم المشرف (GUID)
+                            </label>
+                            <input asp-for="SupervisesId" class="form-control form-control-lg"
+                                   placeholder="أدخل رقم تعريف المشرف" />
+                            <div class="invalid-feedback">يرجى إدخال رقم تعريف صحيح</div>
+                            <span asp-validation-for="SupervisesId" class="text-danger small"></span>
+                            <small class="form-text text-muted">رقم تعريف المشرف المسؤول عن الخط (اختياري)</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار الحفظ والإلغاء -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="d-flex justify-content-between align-items-center border-top pt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times me-2"></i>إلغاء
+                            </a>
+                            <div class="btn-group" role="group">
+                                <button type="submit" class="btn btn-primary btn-lg me-2">
+                                    <i class="fas fa-plus-circle me-2"></i>إنشاء الخط
+                                </button>
+                                <button type="reset" class="btn btn-outline-primary btn-lg">
+                                    <i class="fas fa-redo me-2"></i>إعادة تعيين
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- تذييل البطاقة -->
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-lightbulb text-warning me-2"></i>
+                        <small class="text-muted">
+                            تأكد من صحة المعلومات قبل إنشاء الخط
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- معلومات إضافية -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-info-circle me-2"></i>نصائح الإنشاء
+                        </hh6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-check-circle text-success me-1"></i>
+                                    اختر عنوانًا واضحًا للخط
+                                </small>
+                            </li>
+                            <li class="mb-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-check-circle text-success me-1"></i>
+                                    تأكد من توفر الحافلة المختارة
+                                </small>
+                            </li>
+                            <li>
+                                <small class="text-muted">
+                                    <i class="fas fa-check-circle text-success me-1"></i>
+                                    يمكنك إضافة المشرف لاحقاً
+                                </small>
+                            </li>
+                        </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h6 class="card-title text-success">
+                        <i class="fas fa-route me-2"></i>أنواع الخطوط
+                    </h6>
+                    <small class="text-muted">
+                        أمثلة على عناوين الخطوط:
+                    </small>
+                    <div class="mt-2">
+                        <span class="badge bg-light text-dark me-1">الخط 1 - وسط المدينة</span>
+                        <span class="badge bg-light text-dark me-1">الخط 2 - الضاحية الشرقية</span>
+                        <span class="badge bg-light text-dark">الخط 3 - المنطقة الصناعية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h6 class="card-title text-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>ملاحظات
+                    </h6>
+                    <small class="text-muted">
+                        الحقول المميزة بعلامة <span class="text-danger">*</span> إلزامية
+                    </small>
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="fas fa-star text-warning me-1"></i>
+                            رقم المشرف اختياري ويمكن إضافته لاحقاً
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .form-control-lg, .form-select-lg {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s;
+        }
+
+            .form-control-lg:focus, .form-select-lg:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+            }
+
+        .form-label {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .btn-lg {
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+
+        .was-validated .form-control:invalid,
+        .was-validated .form-select:invalid {
+            border-color: #dc3545;
+        }
+
+        .was-validated .form-control:valid,
+        .was-validated .form-select:valid {
+            border-color: #28a745;
+        }
+
+        .invalid-feedback {
+            display: none;
+            font-size: 0.875rem;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .was-validated .form-select:invalid ~ .invalid-feedback {
+            display: block;
+        }
+
+        .border-top {
+            border-top: 2px solid #f8f9fa !important;
+        }
+
+        /* تخصيص GUID field */
+        input[placeholder*="GUID"], input[placeholder*="تعريف"] {
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            // Bootstrap validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })()
+
+            // GUID format validation
+            $('#SupervisesId').on('input', function() {
+                var guidValue = $(this).val();
+
+                // GUID pattern: 8-4-4-4-12 hex digits
+                var guidPattern = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+
+                if (guidValue && !guidPattern.test(guidValue)) {
+                    $(this).addClass('is-invalid');
+                    $('.invalid-feedback', $(this).parent()).text('يرجى إدخال رقم تعريف صحيح (GUID format)');
+                } else {
+                    $(this).removeClass('is-invalid');
+                    $('.invalid-feedback', $(this).parent()).text('يرجى إدخال رقم تعريف صحيح');
+                }
+            });
+
+            // Add placeholder color
+            $('input, select').focus(function() {
+                $(this).parent().addClass('input-focused');
+            }).blur(function() {
+                $(this).parent().removeClass('input-focused');
+            });
+
+            // Generate random GUID button (optional feature)
+            var guidButton = $('<button type="button" class="btn btn-sm btn-outline-secondary mt-2">توليد رقم عشوائي</button>');
+            $('#SupervisesId').parent().append(guidButton);
+
+            guidButton.click(function() {
+                function generateGUID() {
+                    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                        var r = Math.random() * 16 | 0,
+                            v = c == 'x' ? r : (r & 0x3 | 0x8);
+                        return v.toString(16);
+                    });
+                }
+                $('#SupervisesId').val(generateGUID()).trigger('input');
+            });
+        });
+    </script>
+}

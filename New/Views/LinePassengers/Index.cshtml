@@ -1,0 +1,544 @@
+﻿@* @model IEnumerable<DataAccsess.LinePassenger>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th>Employee</th>
+                        <th>Line</th>
+                        <th>Registered</th>
+                        <th>Active</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model?.Any() ?? true)
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">No registrations found.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.EmpId</td>
+                                <td>@item.Line?.Title ?? "—"</td>
+                                <td>@item.RegesterDate.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td>@(item.IsActive ? "Yes" : "No")</td>
+                                <td class="text-end">
+                                    <a asp-action="Details" asp-route-id="@item.LinePassengersId" class="btn btn-sm btn-outline-primary me-1" title="Details"><i class="bi bi-card-text"></i></a>
+                                    <a asp-action="Edit" asp-route-id="@item.LinePassengersId" class="btn btn-sm btn-outline-secondary me-1" title="Edit"><i class="bi bi-pencil"></i></a>
+                                    <a asp-action="Delete" asp-route-id="@item.LinePassengersId" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RegesterDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsActive)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Line)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.EmpId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RegesterDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsActive)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Line.Title)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.LinePassengersId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.LinePassengersId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.LinePassengersId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+ *@
+
+@model IEnumerable<DataAccsess.LinePassenger>
+
+@{
+    ViewData["Title"] = "إدارة تسجيلات الركاب";
+}
+
+<div class="container py-4">
+    <!-- رأس الصفحة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-primary">
+                <i class="fas fa-users me-2"></i>إدارة تسجيلات الركاب
+            </h1>
+            <p class="text-muted">عرض وإدارة جميع تسجيلات الركاب على الخطوط</p>
+        </div>
+        <div>
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="fas fa-user-plus me-2"></i>تسجيل راكب جديد
+            </a>
+        </div>
+    </div>
+
+    <!-- بطاقة العرض -->
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0">
+                <i class="fas fa-list me-2"></i>قائمة تسجيلات الركاب
+                <span class="badge bg-light text-primary ms-2">@Model.Count()</span>
+            </h5>
+        </div>
+
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <div class="mb-3">
+                        <i class="fas fa-users fa-4x text-muted"></i>
+                    </div>
+                    <h4 class="text-muted">لا توجد تسجيلات ركاب</h4>
+                    <p class="text-muted">لم يتم تسجيل أي راكب على الخطوط بعد</p>
+                    <a asp-action="Create" class="btn btn-primary mt-3">
+                        <i class="fas fa-user-plus me-2"></i>تسجيل أول راكب
+                    </a>
+                </div>
+            }
+            else
+            {
+                <!-- جدول تسجيلات الركاب -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="80">
+                                    <i class="fas fa-hashtag me-1"></i>#
+                                </th>
+                                <th>
+                                    <i class="fas fa-id-card me-1"></i>رقم الموظف
+                                </th>
+                                <th>
+                                    <i class="fas fa-route me-1"></i>الخط
+                                </th>
+                                <th>
+                                    <i class="fas fa-calendar-day me-1"></i>تاريخ التسجيل
+                                </th>
+                                <th>
+                                    <i class="fas fa-user-check me-1"></i>الحالة
+                                </th>
+                                <th width="180" class="text-center">
+                                    <i class="fas fa-cogs me-1"></i>الإجراءات
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int counter = 1;
+                            }
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-primary rounded-pill">@counter</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="passenger-icon me-2">
+                                                <i class="fas fa-user text-primary"></i>
+                                            </div>
+                                            <div>
+                                                <strong>@Html.DisplayFor(modelItem => item.EmpId)</strong>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="line-icon me-2">
+                                                <i class="fas fa-route text-success"></i>
+                                            </div>
+                                            <div>
+                                                <strong>@Html.DisplayFor(modelItem => item.Line.Title)</strong>
+                                                <br>
+                                                <small class="text-muted">@item.LineId.ToString().Substring(0, 8)...</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="date-icon me-2">
+                                                <i class="fas fa-calendar-alt text-info"></i>
+                                            </div>
+                                            <div>
+                                                <strong>@item.RegesterDate.ToString("yyyy/MM/dd")</strong>
+                                                <br>
+                                                <small class="text-muted">@item.RegesterDate.ToString("hh:mm tt")</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check-circle me-1"></i>
+                                                نشط
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                <i class="fas fa-times-circle me-1"></i>
+                                                غير نشط
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <!-- زر التفاصيل -->
+                                            <a asp-action="Details" asp-route-id="@item.LinePassengersId"
+                                               class="btn btn-outline-info"
+                                               data-bs-toggle="tooltip" title="تفاصيل التسجيل">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+
+                                            <!-- زر التعديل -->
+                                            <a asp-action="Edit" asp-route-id="@item.LinePassengersId"
+                                               class="btn btn-outline-warning"
+                                               data-bs-toggle="tooltip" title="تعديل التسجيل">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+
+                                            <!-- زر الحذف -->
+                                            <a asp-action="Delete" asp-route-id="@item.LinePassengersId"
+                                               class="btn btn-outline-danger"
+                                               data-bs-toggle="tooltip" title="حذف التسجيل">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                counter++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- إحصائيات -->
+                <div class="row mt-4 pt-3 border-top">
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h6 class="card-title text-muted">
+                                    <i class="fas fa-users me-1"></i>إجمالي التسجيلات
+                                </h6>
+                                <h3 class="fw-bold text-primary">@Model.Count()</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h6 class="card-title text-muted">
+                                    <i class="fas fa-user-check me-1"></i>نشطين
+                                </h6>
+                                <h3 class="fw-bold text-success">
+                                    @Model.Count(p => p.IsActive)
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h6 class="card-title text-muted">
+                                    <i class="fas fa-user-slash me-1"></i>غير نشطين
+                                </h6>
+                                <h3 class="fw-bold text-secondary">
+                                    @Model.Count(p => !p.IsActive)
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h6 class="card-title text-muted">
+                                    <i class="fas fa-calendar-alt me-1"></i>تسجيلات اليوم
+                                </h6>
+                                <h3 class="fw-bold text-warning">
+                                    @Model.Count(p => p.RegesterDate.Date == DateTime.Today)
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- تذييل الجدول -->
+        <div class="card-footer bg-light py-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-info-circle text-primary me-2"></i>
+                        <small class="text-muted">
+                            لإضافة تسجيل جديد، اضغط على زر "تسجيل راكب جديد" أعلى الصفحة
+                        </small>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        آخر تحديث: @DateTime.Now.ToString("yyyy/MM/dd HH:mm")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- روابط سريعة -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <a asp-action="Create" class="card text-decoration-none border-primary">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-plus fa-2x text-primary mb-2"></i>
+                    <h6 class="card-title text-primary">تسجيل راكب جديد</h6>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4 mb-3">
+            <a href="#" class="card text-decoration-none border-success" id="exportBtn">
+                <div class="card-body text-center">
+                    <i class="fas fa-file-export fa-2x text-success mb-2"></i>
+                    <h6 class="card-title text-success">تصدير البيانات</h6>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4 mb-3">
+            <a href="#" class="card text-decoration-none border-info" onclick="window.print()">
+                <div class="card-body text-center">
+                    <i class="fas fa-print fa-2x text-info mb-2"></i>
+                    <h6 class="card-title text-info">طباعة القائمة</h6>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .passenger-icon, .line-icon, .date-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .passenger-icon {
+            background-color: rgba(13, 110, 253, 0.1);
+        }
+
+        .line-icon {
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+
+        .date-icon {
+            background-color: rgba(23, 162, 184, 0.1);
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(13, 110, 253, 0.05);
+            transform: scale(1.01);
+            transition: all 0.2s;
+        }
+
+        .btn-group-sm > .btn {
+            border-radius: 5px !important;
+            margin: 2px;
+        }
+
+        .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 5px 10px;
+        }
+
+        .table > :not(caption) > * > * {
+            padding: 1rem 0.75rem;
+        }
+
+        .table thead th {
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .text-decoration-none .card-body:hover {
+            background-color: rgba(13, 110, 253, 0.05);
+            transition: background-color 0.3s;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // تفعيل Tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            })
+
+            // تأثير عند المرور على الصف
+            $('tbody tr').hover(
+                function() {
+                    $(this).css('cursor', 'pointer');
+                }
+            );
+
+            // عند النقر على صف كامل (عدا الأزرار)
+            $('tbody tr').click(function(e) {
+                if (!$(e.target).closest('a, button').length) {
+                    var detailsUrl = $(this).find('a[data-bs-toggle="tooltip"][title="تفاصيل التسجيل"]').attr('href');
+                    if (detailsUrl) {
+                        window.location.href = detailsUrl;
+                    }
+                }
+            });
+
+            // تصدير البيانات
+            $('#exportBtn').click(function(e) {
+                e.preventDefault();
+
+                // يمكنك هنا إضافة منطق التصدير
+                // مثال: تصدير إلى CSV
+                exportToCSV();
+            });
+
+            function exportToCSV() {
+                var csv = [];
+                var headers = [];
+
+                // جمع العناوين
+                $('thead th').each(function() {
+                    if (!$(this).hasClass('text-center')) { // استبعاد عمود الإجراءات
+                        var text = $(this).text().trim().replace(/\n/g, ' ');
+                        headers.push(text);
+                    }
+                });
+                csv.push(headers.join(','));
+
+                // جمع البيانات
+                $('tbody tr').each(function() {
+                    var row = [];
+                    $(this).find('td').each(function(index) {
+                        if (index !== 5) { // استبعاد عمود الإجراءات
+                            var text = $(this).text().trim().replace(/\n/g, ' ').replace(/,/g, ';');
+                            row.push(text);
+                        }
+                    });
+                    csv.push(row.join(','));
+                });
+
+                // تنزيل الملف
+                var csvContent = "data:text/csv;charset=utf-8," + csv.join('\n');
+                var encodedUri = encodeURI(csvContent);
+                var link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", "تسجيلات_الركاب_" + new Date().toISOString().split('T')[0] + ".csv");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // إشعار للمستخدم
+                alert('تم تصدير البيانات بنجاح!');
+            }
+
+            // فلترة حسب الحالة
+            $('.badge').click(function() {
+                var status = $(this).text().trim();
+                if (status === 'نشط' || status === 'غير نشط') {
+                    $('tbody tr').hide();
+                    if (status === 'نشط') {
+                        $('tbody tr').each(function() {
+                            if ($(this).find('.badge-success').length > 0) {
+                                $(this).show();
+                            }
+                        });
+                    } else {
+                        $('tbody tr').each(function() {
+                            if ($(this).find('.badge-secondary').length > 0) {
+                                $(this).show();
+                            }
+                        });
+                    }
+
+                    // إظهار زر إعادة الضبط
+                    if (!$('#resetFilter').length) {
+                        $('.card-footer').append(
+                            '<div class="row mt-2" id="resetFilter">' +
+                            '<div class="col-12 text-center">' +
+                            '<button class="btn btn-sm btn-outline-secondary" id="resetBtn">' +
+                            '<i class="fas fa-redo me-1"></i>إعادة تعيين الفلترة' +
+                            '</button>' +
+                            '</div>' +
+                            '</div>'
+                        );
+
+                        $('#resetBtn').click(function() {
+                            $('tbody tr').show();
+                            $(this).closest('#resetFilter').remove();
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+}
